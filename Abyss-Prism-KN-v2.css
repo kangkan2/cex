@@ -3551,4 +3551,7 @@ html body .appfooter .nowPlayingBar.nowPlayingBar {
     svg[data-testid="PlayCircleOutlineRoundedIcon"]) {
   color: var(--kn-play-red) !important;
   filter: drop-shadow(0 1px 2px rgb(0 0 0 / 50%));
-}
+}:root { --kn-play-red: #fff; }
+
+
+
