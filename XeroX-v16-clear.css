@@ -1,0 +1,4255 @@
+/* 1. IMPORTS & FONTS
+   - Override this to customise font of abyss for your setup. */
+
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+
+@font-face {
+    font-family: 'Material Icons Round';
+    font-style: normal;
+    font-weight: 400;
+    src: url(https://cdn.jsdelivr.net/npm/material-icons@1.13.12/iconfont/material-icons-round.woff2) format('woff2');
+}
+
+/* Force rendering on icon elements across the theme */
+.material-icons-round,
+.material-symbols-rounded,
+[class*="material-icons"] {
+    font-family: 'Material Icons Round' !important;
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+
+    -webkit-font-feature-settings: 'liga';
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* 2. THEME VARIABLES
+   — Override these to customise abyss for your setup. */
+
+:root {
+    /* Primary accent colour — used for highlights, active states, progress bars.
+       Format: R, G, B (no rgb() wrapper) so opacity variants work cleanly. */
+    --abyss-accent: 245, 245, 247;
+    /* Space-separated twin used by Jellyfin 12's MUI channel variables. */
+    --abyss-accent-channel: 245 245 247;
+
+    /* Corner rounding applied globally */
+    --abyss-radius: 12px;
+
+    /* Fixed defaults */
+
+    /* Backgorund for drawers and dialogs */
+    --abyss-glass-tint: 42, 42, 42;
+
+    /* Custom cubic-bezier */
+    --abyss-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --abyss-ease-snappy: cubic-bezier(0.4, 0.0, 0.2, 1);
+
+    /* Rendering controls used by the optional Lite override */
+    --abyss-backdrop-blur: 23px;
+    --abyss-glass-blur: 15px;
+}
+
+/* Jellyfin 12 exposes the built-in theme palette as CSS variables. Keep the
+   MUI and legacy surfaces on the same Abyss palette without relying on
+   generated Emotion class names. */
+html[data-theme="dark"] {
+    --jf-palette-primary-main: rgb(var(--abyss-accent));
+    --jf-palette-primary-mainChannel: var(--abyss-accent-channel);
+    --jf-palette-primary-contrastText: #121212;
+    --jf-palette-secondary-main: rgb(var(--abyss-accent));
+    --jf-palette-secondary-mainChannel: var(--abyss-accent-channel);
+    --jf-palette-secondary-contrastText: #121212;
+    --jf-palette-AppBar-defaultBg: rgba(var(--abyss-glass-tint), 0.92);
+    --jf-palette-AppBar-transparentBg: rgba(var(--abyss-glass-tint), 0.72);
+    --jf-card-borderRadius: var(--abyss-radius);
+    --jf-palette-error-main: #f92672;
+    --jf-palette-error-light: rgb(249, 38, 114);
+    --jf-palette-error-dark: rgb(172, 26, 78);
+}
+
+
+/* 3. BASE / GLOBAL */
+
+#reactRoot {
+    scrollbar-gutter: stable;
+}
+
+body {
+    font-family: "Google Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-variation-settings: "GRAD" 0;
+    overscroll-behavior: none;
+}
+
+.material-icons {
+    font-family: 'Material Icons Round' !important;
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    font-feature-settings: 'liga';
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+}
+
+:root {
+    scrollbar-color: rgba(var(--abyss-accent), 0.8) #0000 !important;
+}
+
+::-webkit-scrollbar-track-piece {
+    background-color: #0000;
+}
+
+::-webkit-scrollbar-corner {
+    background-color: #0000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(var(--abyss-accent), 0.8) !important;
+    border-radius: var(--abyss-radius);
+}
+
+fieldset {
+    border: 1px solid rgba(40, 40, 40, 0.8);
+    border-radius: 0.4em;
+}
+
+progress {
+    border-radius: var(--abyss-radius);
+    background: rgba(0, 0, 0, 0.5) !important;
+    border: 1px solid rgba(var(--abyss-accent), 0.22);
+}
+
+progress::-webkit-progress-bar {
+    border-radius: var(--abyss-radius);
+    background: rgba(0, 0, 0, 0.5) !important;
+    border: 0px solid rgba(var(--abyss-accent), 0.22);
+}
+
+progress::-moz-progress-bar {
+    border-radius: var(--abyss-radius);
+    background-color: rgba(var(--abyss-accent), 0.75);
+}
+
+progress::-webkit-progress-value {
+    border-radius: var(--abyss-radius);
+    background-color: rgba(var(--abyss-accent), 0.75);
+}
+
+.taskProgressOuter,
+.taskProgressInner {
+    border-radius: var(--abyss-radius) !important;
+}
+
+.taskProgressOuter {
+    background: rgba(0, 0, 0, 0.5) !important;
+    border: 1px solid rgba(var(--abyss-accent), 0.22);
+}
+
+.taskProgressInner,
+#videoOsdPage .sliderMarker.watched {
+    background: rgba(var(--abyss-accent), 1) !important;
+}
+
+#videoOsdPage .sliderMarker.unwatched {
+    background: hsl(0deg 0% 30%) !important;
+}
+
+.mdl-slider-background-flex {
+    background: hsl(0deg 0% 30%) !important;
+}
+
+#divRunningTasks span {
+    color: rgba(var(--abyss-accent), 0.75) !important;
+}
+
+#scheduledTasksPage span {
+    color: rgba(var(--abyss-accent), 0.75) !important;
+}
+
+/* Override browser default blue focus/selection colour */
+::selection {
+    background: rgba(var(--abyss-accent), 0.25);
+    color: rgb(var(--abyss-accent));
+}
+
+::-moz-selection {
+    background: rgba(var(--abyss-accent), 0.25);
+    color: rgb(var(--abyss-accent));
+}
+
+:focus-visible {
+    outline-color: rgba(var(--abyss-accent), 0.6) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select:focus,
+.emby-select-withcolor:focus,
+.checkboxOutline:focus {
+    border-color: rgba(var(--abyss-accent), 0.4) !important;
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+    accent-color: rgb(var(--abyss-accent));
+}
+
+/* Override Chromium/Electron blue accent globally */
+:root {
+    accent-color: rgb(var(--abyss-accent));
+}
+
+/* 4. TYPOGRAPHY */
+
+.headerTabs.sectionTabs {
+    text-size-adjust: 110%;
+    font-size: 110%;
+    padding-top: 8px;
+    margin-top: -2em;
+    width: fit-content;
+    max-width: 95vw;
+    align-self: center !important;
+    border-radius: 50px;
+}
+
+.pageTitle {
+    margin-top: auto;
+    margin-bottom: auto;
+    font-size: x-large;
+    opacity: 0.8;
+    font-weight: 500;
+    border-radius: 12px;
+}
+
+.pageTitle:not(:empty) {
+    padding: 0 12px;
+}
+
+.pageTitle.pageTitleWithLogo.pageTitleWithDefaultLogo {
+    display: none !important;
+}
+
+
+#tvRecommendedPage .pageTitle,
+#moviesPage .pageTitle,
+#musicRecommendedPage .pageTitle,
+#itemDetailPage .pageTitle {
+    display: none !important;
+}
+
+#videoOsdPage .pageTitle {
+    display: flex !important;
+}
+
+.settingsContainer .MuiTypography-h2,
+.sectionTitle {
+    font-weight: 600;
+}
+
+.settingsContainer .MuiTypography-h2,
+.homeScreenSettingsContainer .sectionTitle,
+#quickConnectPreferencesPage .sectionTitle,
+.settingsContainer .sectionTitle {
+    font-size: xx-large;
+}
+
+.settingsContainer .MuiTypography-h2 {
+    margin-block-start: 0.83em;
+}
+
+.settingsContainer .MuiInputBase-root.MuiFilledInput-underline::after,
+.settingsContainer .MuiInputBase-root.MuiFilledInput-underline::before {
+    border-bottom: none !important;
+}
+
+#favoritesTab .sectionTitle,
+.homeSectionsContainer .sectionTitle {
+    margin-left: .4em !important;
+    margin-top: .2em !important;
+    margin-bottom: .2em !important;
+}
+
+.sectionTitleTextButton>.material-icons {
+    margin: 0;
+}
+
+.sectionTitleTextButton:not(.padded-left) {
+    padding: 4px 12px 6px 6px !important;
+    margin-left: -6px !important;
+    border-radius: var(--abyss-radius);
+}
+
+.sectionTitleTextButton>.sectionTitle {
+    margin-right: 16px;
+}
+
+.inputLabel,
+.selectLabel,
+.checkboxLabel {
+    font-weight: 500;
+}
+
+.cardText {
+    padding: .06em .5em 0 .06em;
+    font-weight: 200;
+    font-size: medium;
+    opacity: 0.8;
+}
+
+.cardText-first {
+    margin-top: 4px !important;
+    font-weight: 600;
+    font-size: larger !important;
+    opacity: 1 !important;
+}
+
+.cardTextCentered,
+.cardTextCentered>.textActionButton {
+    text-align: left !important;
+}
+
+.itemName {
+    margin: .5em 0 !important;
+}
+
+.starIcon {
+    color: rgba(var(--abyss-accent), .8);
+}
+
+.dialog {
+    font-weight: 500;
+}
+
+.formDialogHeaderTitle {
+    font-weight: bold !important;
+    margin-left: 0 !important;
+}
+
+#dialogToc {
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+}
+
+#dialogToc .toc {
+    overflow-y: scroll;
+}
+
+#dialogToc .toc li {
+    margin-bottom: 12px;
+}
+
+
+/* 5. LAYOUT & STRUCTURE */
+
+/* Header */
+.headerTop {
+    padding: 2em 0 !important;
+}
+
+.skinHeader {
+    background-color: transparent;
+    display: flex !important;
+    justify-items: center !important;
+    align-self: center !important;
+    justify-content: center !important;
+}
+
+.skinHeader.semiTransparent {
+    background-color: transparent;
+}
+
+.skinHeader-withBackground::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8em;
+    pointer-events: none;
+    background: none;
+    z-index: 1;
+}
+
+.headerLeft,
+.headerRight {
+    padding: 0 31px;
+    align-items: center;
+}
+
+.headerUserButtonRound {
+    border-radius: 50px !important;
+}
+
+/* Jellyfin 12 modern app shell (React / MUI) [BETA] */
+
+.alphaPicker-fixed-right {
+    align-self: center;
+}
+
+.alphaPicker-fixed-right .MuiPaper-root {
+    background: rgba(var(--abyss-glass-tint), 0.2);
+    -webkit-backdrop-filter: blur(var(--abyss-glass-blur));
+    backdrop-filter: blur(var(--abyss-glass-blur));
+    padding: 2px !important;
+    border-radius: 50px !important;
+}
+
+.alphaPicker-fixed-right .MuiPaper-root .MuiButtonBase-root {
+    border-radius: 50px !important;
+    font-family: monospace;
+    padding: 0 7.5px;
+    margin: 1px 0;
+}
+
+.MuiTouchRipple-root {
+    color: rgb(var(--abyss-accent));
+}
+
+header.MuiAppBar-root>.MuiToolbar-root {
+    position: relative;
+}
+
+header.MuiAppBar-root>.MuiToolbar-root>.MuiStack-root:first-of-type {
+    position: absolute;
+    left: 45%;
+    transform: translateX(-45%);
+}
+
+html[data-theme="dark"] header.MuiAppBar-root>.MuiToolbar-root:nth-of-type(2) .MuiButtonBase-root {
+    -webkit-backdrop-filter: blur(var(--abyss-glass-blur));
+    backdrop-filter: blur(var(--abyss-glass-blur));
+}
+
+header.MuiAppBar-root>.MuiToolbar-root>.MuiBox-root:last-child {
+    order: initial;
+    margin-right: initial;
+}
+
+header.MuiAppBar-root>.MuiToolbar-root>.MuiStack-root:last-child {
+    overflow: scroll;
+    scrollbar-width: none;
+}
+
+
+/*Filter button Group buttons*/
+header.MuiAppBar-root>.MuiToolbar-root>.MuiStack-root:last-child .MuiButtonGroup-root:nth-last-child(2) .MuiButtonBase-root {
+    border-radius: 12px !important;
+    padding: 0.56rem !important;
+}
+
+/*Counter Chip*/
+header.MuiAppBar-root>.MuiToolbar-root:nth-child(2)>.MuiBox-root>.MuiChip-root {
+    font-family: "Google Sans", sans-serif !important;
+    font-size: medium;
+    font-weight: 500;
+    padding: 0.75rem 0;
+    height: auto;
+    background-color: transparent !important;
+    color: rgba(var(--abyss-accent), 0.78);
+    border-radius: var(--abyss-radius) !important;
+    margin: 0;
+    transition: background-color 0.25s var(--abyss-ease), color 0.25s var(--abyss-ease), transform 0.25s var(--abyss-ease);
+    -webkit-backdrop-filter: blur(var(--abyss-glass-blur));
+    backdrop-filter: blur(var(--abyss-glass-blur));
+}
+
+
+header.MuiAppBar-root>.MuiToolbar-root:has(> .MuiStack-root:first-of-type)>.MuiBox-root:last-child {
+    order: -1;
+    margin-right: auto;
+}
+
+body:has(#videoOsdPage:not(.hide)) header.MuiAppBar-root>.MuiToolbar-root>.MuiBox-root:last-child {
+    order: initial;
+    margin-right: initial;
+}
+
+html[data-theme="dark"] .MuiBox-root .tabContent.pageTabContent.is-active.abyss-spotlight-active .featurediframe.focusable {
+    margin-top: 52px;
+}
+
+html[data-theme="dark"] header.MuiAppBar-root {
+    color: rgb(var(--abyss-accent));
+    background-color: transparent !important;
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    --Paper-shadow: none;
+    --Paper-overlay: none;
+}
+
+html[data-theme="dark"] header.MuiAppBar-root {
+    background: transparent !important;
+    overflow: visible;
+}
+
+html[data-theme="dark"] .MuiButton-icon img[src*="icon-transparent"] {
+    max-height: 0.85em !important;
+    max-width: 0.85em !important;
+    opacity: 0.85;
+    filter: brightness(0) invert(1);
+}
+
+
+html[data-theme="dark"] header.MuiAppBar-root:has(> .MuiToolbar-root + .MuiToolbar-root)::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10rem;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.28) 55%, rgba(0, 0, 0, 0) 100%);
+    -webkit-backdrop-filter: blur(var(--abyss-glass-blur));
+    backdrop-filter: blur(var(--abyss-glass-blur));
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+}
+
+html[data-theme="dark"] header.MuiAppBar-root.MuiAppBar-positionFixed {
+    border: none;
+    --Paper-shadow: none !important;
+}
+
+html[data-theme="dark"] header.MuiAppBar-root .MuiStack-root:first-of-type {
+    border-radius: 50px;
+    padding: 4px;
+    overflow: auto;
+    scrollbar-width: none;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(87, 87, 87, 0);
+    -webkit-backdrop-filter: blur(var(--abyss-glass-blur)) !important;
+    backdrop-filter: blur(var(--abyss-glass-blur)) !important;
+    background-color: transparent;
+    transition: all 0.45s var(--abyss-ease)
+}
+
+html[data-theme="dark"] header.MuiAppBar-root.MuiPaper-elevation1 .MuiStack-root:first-of-type {
+    border: 1px solid rgba(87, 87, 87, 0.18);
+    background-color: rgba(var(--abyss-glass-tint), 0.69) !important;
+    transition: all 0.45s var(--abyss-ease)
+}
+
+html[data-theme="dark"] header.MuiAppBar-root .MuiToolbar-root:first-of-type .MuiButtonBase-root {
+    border-radius: 50px;
+}
+
+html[data-theme="dark"] header.MuiAppBar-root .MuiButtonBase-root.MuiIconButton-root {
+    border-radius: var(--abyss-radius) !important;
+    background: transparent !important;
+    -webkit-backdrop-filter: blur(var(--abyss-glass-blur)) !important;
+    backdrop-filter: blur(var(--abyss-glass-blur)) !important;
+}
+
+html[data-theme="dark"] header.MuiAppBar-root .MuiButtonBase-root.MuiIconButton-root:has(.MuiAvatar-root) {
+    border-radius: 50px !important;
+    padding: 0 !important;
+    margin-left: 0.48rem
+}
+
+html[data-theme="dark"] header.MuiAppBar-root>.MuiToolbar-root:not(:has(> .MuiStack-root:first-of-type))>.MuiButtonBase-root:first-child {
+    margin: 0 8px !important;
+}
+
+html[data-theme="dark"] header.MuiAppBar-root .MuiBox-root {
+    gap: 0.48rem;
+}
+
+
+html[data-theme="dark"] .MuiToolbar-root {
+    min-height: 64px;
+}
+
+html[data-theme="dark"] .MuiTypography-root {
+    font-family: "Google Sans", sans-serif !important;
+}
+
+html[data-theme="dark"] .MuiToolbar-root .MuiButton-root,
+html[data-theme="dark"] .MuiToolbar-root .MuiIconButton-root {
+    color: rgba(var(--abyss-accent), 0.78);
+    border-radius: var(--abyss-radius);
+    transition: background-color 0.25s var(--abyss-ease),
+        color 0.25s var(--abyss-ease),
+        transform 0.25s var(--abyss-ease);
+}
+
+html[data-theme="dark"] .MuiToolbar-root .MuiButton-root {
+    min-width: auto;
+    padding: 0.56rem 1rem;
+    font-family: inherit;
+    font-weight: 600;
+    line-height: 1.25;
+    text-transform: none;
+}
+
+html[data-theme="dark"] .MuiToolbar-root .MuiIconButton-root {
+    padding: 0.6rem;
+}
+
+html[data-theme="dark"] .MuiToolbar-root .MuiButtonGroup-root {
+    border-radius: 50px;
+    gap: 0.1rem;
+    box-shadow: none;
+}
+
+.MuiToolbar-root .MuiButtonGroup-root .MuiButtonBase-root {
+    border: none;
+}
+
+.MuiButtonGroup-root .MuiButtonGroup-firstButton {
+    border-top-left-radius: 50px !important;
+    border-bottom-left-radius: 50px !important;
+}
+
+.MuiButtonGroup-root .MuiButtonGroup-lastButton {
+    border-top-right-radius: 50px !important;
+    border-bottom-right-radius: 50px !important;
+}
+
+html[data-theme="dark"] .MuiToolbar-root .MuiButton-root:hover,
+html[data-theme="dark"] .MuiToolbar-root .MuiIconButton-root:hover {
+    color: rgb(var(--abyss-accent));
+    background-color: rgba(var(--abyss-accent), 0.12);
+}
+
+html[data-theme="dark"] .MuiToolbar-root .MuiButton-root.MuiButton-colorPrimary {
+    color: #121212;
+    background-color: rgb(var(--abyss-accent));
+}
+
+html[data-theme="dark"] .MuiToolbar-root .MuiButton-root.MuiButton-colorPrimary:hover {
+    color: #121212;
+    background-color: rgba(var(--abyss-accent), 0.88);
+}
+
+html[data-theme="dark"] .MuiDrawer-paper,
+html[data-theme="dark"] .MuiMenu-paper,
+html[data-theme="dark"] .MuiDialog-paper {
+    color: rgb(var(--abyss-accent));
+    background-color: rgba(var(--abyss-glass-tint), 0.72);
+    background-image: none;
+    border: 1px solid rgba(var(--abyss-accent), 0.16);
+    box-shadow: 0 8px 36px rgba(0, 0, 0, 0.32);
+    -webkit-backdrop-filter: blur(var(--abyss-glass-blur));
+    backdrop-filter: blur(var(--abyss-glass-blur));
+}
+
+html[data-theme="dark"] .MuiDrawer-paper {
+    background-color: rgba(var(--abyss-glass-tint), 0.69);
+    border-radius: 32px !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border: solid 1px rgba(245, 245, 247, 0.2) !important;
+    left: 24px;
+    top: 24px;
+    bottom: 24px;
+    padding: 24px 0;
+    max-height: stretch;
+    min-width: fit-content;
+    width: 42vw;
+}
+
+html[data-theme="dark"] .MuiDrawer-paper .MuiDivider-root {
+    display: none;
+}
+
+html[data-theme="dark"] .MuiDrawer-paper .MuiListItemIcon-root {
+    background: #cccccf69;
+    border-radius: 50px;
+    padding: 10px;
+    min-width: auto;
+    margin-right: 0.75em;
+}
+
+html[data-theme="dark"] .MuiDrawer-paper .MuiListItemIcon-root img[src*="icon-transparent"] {
+    max-height: 24px !important;
+    max-width: 24px !important;
+    opacity: 0.85;
+    filter: brightness(0) invert(1);
+}
+
+html[data-theme="dark"] .MuiDrawer-paper .MuiListItemButton-root:hover .MuiListItemIcon-root img[src*="icon-transparent"],
+html[data-theme="dark"] .MuiDrawer-paper .MuiListItemButton-root.Mui-selected .MuiListItemIcon-root img[src*="icon-transparent"] {
+    filter: brightness(0) invert(0);
+}
+
+html[data-theme="dark"] .MuiDrawer-paper .MuiListItemText-root .MuiTypography-root {
+    font-weight: 500;
+    font-size: large;
+}
+
+html[data-theme="dark"] .MuiListItemButton-root:hover .MuiListItemText-root .MuiTypography-root,
+html[data-theme="dark"] .MuiListItemButton-root.Mui-selected .MuiListItemText-root .MuiTypography-root {
+    font-weight: 700;
+    color: #121212;
+}
+
+html[data-theme="dark"] .MuiDrawer-paper .MuiListSubheader-root {
+    margin: 0.9em 0 0.2em;
+    letter-spacing: 0.02em;
+    opacity: 0.5;
+    font-weight: 600;
+    font-size: medium;
+}
+
+html[data-theme="dark"] .MuiMenu-paper {
+    border-radius: 24px;
+    padding: 0 8px;
+}
+
+html[data-theme="dark"] .MuiMenu-paper .MuiButtonBase-root {
+    border-radius: 16px;
+    padding: 12px 16px;
+}
+
+html[data-theme="dark"] .MuiDialog-paper {
+    border-radius: var(--abyss-radius);
+}
+
+html[data-theme="dark"] .MuiListItemButton-root {
+    margin: 2px 8px;
+    padding: 0.5em 0.9em !important;
+    margin-bottom: 2px !important;
+    border-radius: 12px !important;
+    transition: background-color 0.25s var(--abyss-ease),
+        color 0.25s var(--abyss-ease);
+}
+
+html[data-theme="dark"] .MuiListItemButton-root:hover,
+html[data-theme="dark"] .MuiMenu-paper .MuiButtonBase-root:hover {
+    background: rgb(var(--abyss-accent)) !important;
+    color: #121212;
+}
+
+html[data-theme="dark"] .MuiListItemButton-root:hover .MuiSvgIcon-root,
+html[data-theme="dark"] .MuiListItemButton-root.Mui-selected .MuiSvgIcon-root,
+html[data-theme="dark"] .MuiMenu-paper .MuiButtonBase-root:hover .MuiSvgIcon-root,
+html[data-theme="dark"] .MuiMenu-paper .MuiButtonBase-root:hover .MuiSvgIcon-root {
+    color: #121212 !important;
+}
+
+html[data-theme="dark"] .MuiListItemButton-root.Mui-selected,
+html[data-theme="dark"] .MuiListItemButton-root.Mui-selected:hover {
+    color: #121212;
+    background-color: rgb(var(--abyss-accent));
+}
+
+html[data-theme="dark"] .MuiFilledInput-root,
+html[data-theme="dark"] .MuiOutlinedInput-root {
+    border-radius: var(--abyss-radius);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Let the Modern app bar float over Spotlight instead of reserving an opaque
+   strip above it. The loader owns this state so other routes keep their
+   normal app-bar spacing. */
+html.abyss-spotlight-visible[data-theme="dark"] .MuiAppBar-root.MuiAppBar-colorTransparent:has(+div[aria-hidden="true"]) {
+    background-color: transparent !important;
+    background-image: none !important;
+    border-bottom-color: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+html.abyss-spotlight-visible[data-theme="dark"] .MuiAppBar-root+div[aria-hidden="true"] {
+    height: 0 !important;
+}
+
+/* Main content */
+.backdropImage {
+    -webkit-filter: blur(var(--abyss-backdrop-blur)) saturate(120%) contrast(120%) brightness(25%);
+    filter: blur(var(--abyss-backdrop-blur)) saturate(120%) contrast(120%) brightness(25%);
+}
+
+.hideMainDrawer .backdropImage {
+    -webkit-filter: none;
+    filter: none;
+}
+
+.backdropContainer {
+    width: 100vw;
+    height: 100vh;
+    overflow: visible;
+}
+
+.backgroundContainer.withBackdrop {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+
+
+/* Navigation / drawer */
+.editPageSidebar,
+.mainDrawer {
+    background-color: rgba(var(--abyss-glass-tint), 0.69);
+    margin: 24px 0;
+    border-radius: 32px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border: solid 1px rgba(245, 245, 247, 0.2) !important;
+}
+
+.mainDrawer.drawer-open {
+    margin: 24px;
+}
+
+.sidebarHeader {
+    margin: 0.9em 0 0.2em;
+    letter-spacing: 0.02em;
+    opacity: 0.5;
+    font-weight: 600;
+}
+
+[dir=ltr] .sidebarHeader {
+    padding-left: 0.8em;
+}
+
+.emby-tabs {
+    border-radius: 50px;
+}
+
+.emby-tabs-slider {
+    border-radius: 50px;
+    padding: 5px 2.5px;
+    overflow: auto;
+    scrollbar-width: none;
+    background-color: rgba(var(--abyss-glass-tint), 0.9);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(87, 87, 87, 0.18);
+}
+
+/* Engines without scrollbar-width support (Chromium <121, e.g. JMP) */
+.emby-tabs-slider::-webkit-scrollbar {
+    display: none;
+}
+
+.navMenuOptionText {
+    margin-top: 0;
+    font-weight: 500;
+    font-size: large;
+}
+
+.navMenuOptionIcon,
+.listItemIcon {
+    background: #cccccf69;
+    border-radius: 50px;
+    padding: 10px;
+}
+
+[dir=ltr] .navMenuOptionIcon {
+    margin-right: 0.75em;
+}
+
+[dir=ltr] .listItemIcon {
+    background: #cccccf69 !important;
+    border-radius: 50px !important;
+    padding: 10px !important;
+}
+
+[dir=ltr] .navMenuOption {
+    padding: 0.5em 0.9em !important;
+    margin-bottom: 2px !important;
+    border-radius: 12px !important;
+}
+
+.scrollContainer {
+    padding: 36px 12px 0 12px;
+}
+
+/* Footer */
+.appfooter {
+    background: rgba(0, 0, 0, 0.9);
+    margin: 24px;
+    border-radius: 24px;
+}
+
+/* Backdrop / detail ribbon */
+.layout-tv .itemBackdrop,
+.layout-desktop .itemBackdrop {
+    height: 20vh !important;
+    display: inherit;
+}
+
+.layout-tv .detailRibbon,
+.layout-desktop .detailRibbon {
+    background: rgba(0, 0, 0, .2) !important;
+    margin-top: 0;
+    padding-top: .5em;
+    padding-bottom: .5em;
+}
+
+.itemBackdrop::after {
+    background: rgba(0, 0, 0, .5) !important;
+}
+
+#itemDetailPage .detailLogo {
+    position: static;
+    margin-left: 32.5%;
+    display: block;
+    filter: drop-shadow(0 0 10px rgba(2, 2, 2, 0.75));
+    -webkit-filter: drop-shadow(0 0 10px rgba(2, 2, 2, 0.75));
+    flex-shrink: 0;
+    background-position: 0 50%;
+    margin-bottom: 2vh;
+}
+
+/* Infobanner */
+.infoBanner {
+    background: #101010;
+}
+
+/* Blurhash canvas */
+.blurhash-canvas {
+    -webkit-filter: blur(var(--abyss-backdrop-blur)) saturate(120%) contrast(120%) brightness(25%);
+    filter: opacity(60%) saturate(60%);
+}
+
+/* Default card backgrounds */
+.defaultCardBackground1 {
+    background-color: #0a0a0a;
+}
+
+.defaultCardBackground2 {
+    background-color: #141414;
+}
+
+.defaultCardBackground3 {
+    background-color: #212121;
+}
+
+.defaultCardBackground4 {
+    background-color: #333333;
+}
+
+.defaultCardBackground5 {
+    background-color: #666666;
+}
+
+/* Hide card text in My Media section */
+.homeSectionsContainer .verticalSection:has([data-type="CollectionFolder"]) .cardText {
+    display: none !important;
+}
+
+.homeSectionsContainer {
+    padding: 0 7px !important;
+}
+
+#indexPage:has(.featurediframe) #favoritesTab {
+    margin-top: 7.5rem !important;
+}
+
+
+
+/* Disable theme selectors - managed by Abyss */
+
+.selectContainer:has(#selectTheme),
+.selectDashboardThemeContainer {
+    cursor: not-allowed !important;
+}
+
+/* Lock theme selectors only when dark theme is active */
+.selectContainer:has(#selectTheme option[value="dark"]:checked),
+.selectContainer:has(#selectDashboardTheme option[value="dark"]:checked) {
+    cursor: not-allowed !important;
+}
+
+.selectContainer:has(#selectTheme option[value="dark"]:checked) #selectTheme,
+.selectContainer:has(#selectDashboardTheme option[value="dark"]:checked) #selectDashboardTheme {
+    pointer-events: none !important;
+    opacity: 0.4 !important;
+}
+
+.selectContainer:has(#selectTheme option[value="dark"]:checked) #selectTheme+.selectArrow,
+.selectContainer:has(#selectDashboardTheme option[value="dark"]:checked) #selectDashboardTheme+.selectArrow {
+    opacity: 0.4 !important;
+}
+
+html[data-theme="dark"] #displayPreferencesPage .MuiFormControl-root:has(input[name="theme"]),
+html[data-theme="dark"] #displayPreferencesPage .MuiFormControl-root:has(input[name="dashboardTheme"]) {
+    cursor: not-allowed !important;
+}
+
+html[data-theme="dark"] #displayPreferencesPage .MuiFormControl-root:has(input[name="theme"]) .MuiInputLabel-root,
+html[data-theme="dark"] #displayPreferencesPage .MuiFormControl-root:has(input[name="theme"]) .MuiInputBase-root,
+html[data-theme="dark"] #displayPreferencesPage .MuiFormControl-root:has(input[name="dashboardTheme"]) .MuiInputLabel-root,
+html[data-theme="dark"] #displayPreferencesPage .MuiFormControl-root:has(input[name="dashboardTheme"]) .MuiInputBase-root {
+    opacity: 0.4 !important;
+}
+
+html[data-theme="dark"] #displayPreferencesPage .MuiFormControl-root:has(input[name="theme"]) .MuiInputBase-root,
+html[data-theme="dark"] #displayPreferencesPage .MuiFormControl-root:has(input[name="dashboardTheme"]) .MuiInputBase-root {
+    pointer-events: none !important;
+}
+
+
+/* 6. COMPONENTS */
+
+/* Buttons & Interactive */
+
+.raised,
+.fab,
+a[data-role="button"] {
+    background: rgba(40, 40, 40, 0.8) !important;
+    transition: background 0.37s var(--abyss-ease),
+        color 0.37s var(--abyss-ease),
+        border-color 0.37s var(--abyss-ease),
+        box-shadow 0.37s var(--abyss-ease) !important;
+}
+
+.raised:hover,
+.fab:hover,
+a[data-role="button"]:hover {
+    background: rgba(var(--abyss-accent), 0.5) !important;
+}
+
+.raised:hover,
+.fab:hover,
+.navMenuOption:hover,
+.listItem:hover,
+.actionSheetMenuItem:hover {
+    background: rgb(var(--abyss-accent)) !important;
+    color: #121212;
+    font-weight: 700;
+}
+
+.listItem-content:hover {
+    color: #121212;
+}
+
+.actionSheetMenuItem {
+    border-radius: var(--abyss-radius) !important;
+}
+
+.actionSheetContent {
+    padding: .7em .6em !important;
+}
+
+.cardContent.cardImageContainer {
+    box-shadow: 0 0 3px rgba(200, 200, 200, 0.35) inset;
+}
+
+.paper-icon-button-light:hover,
+.paper-icon-button-light:hover:not(:disabled) {
+    background-color: rgba(0, 0, 0, 0.4) !important;
+}
+
+.paper-icon-button-light {
+    border-radius: var(--abyss-radius);
+}
+
+.emby-tab-button {
+    padding: 0.5em 1.5em;
+    margin: 0 2.5px;
+    border-radius: 50px;
+    border: 3px solid transparent;
+}
+
+.emby-tab-button-active {
+    background: rgb(var(--abyss-accent)) !important;
+    color: #121212 !important;
+    border-radius: 50px;
+}
+
+.emby-tab-button-active:hover {
+    color: #121212 !important;
+}
+
+.button-flat:hover {
+    background: rgba(0, 0, 0, 0.4);
+    color: rgb(var(--abyss-accent)) !important;
+}
+
+.detailButton {
+    border-radius: var(--abyss-radius);
+    max-width: 15vw !important;
+}
+
+.button-submit {
+    position: sticky;
+    bottom: 24px;
+    margin-top: 48px !important;
+    box-shadow: 0 0 24px 2px rgba(var(--abyss-accent), 0.2);
+    z-index: 2;
+    color: rgba(245, 245, 247);
+}
+
+html[data-theme="dark"] #displayPreferencesPage form button[type="submit"].MuiButton-root {
+    position: sticky;
+    bottom: 48px;
+    width: 97%;
+    align-self: center;
+    margin-top: 48px !important;
+    box-shadow: 0 0 24px 2px rgba(var(--abyss-accent), 0.2);
+    z-index: 2;
+    min-height: 3.25rem;
+    border-radius: var(--abyss-radius);
+    color: rgb(var(--abyss-accent)) !important;
+    font-weight: 500;
+    font-family: "Google Sans", sans-serif;
+    border: solid 1px rgba(245, 245, 247, 0.2) !important;
+}
+
+html[data-theme="dark"] #displayPreferencesPage form button[type="submit"].MuiButton-root:hover {
+    font-weight: 700;
+    color: #121212 !important;
+    background-color: rgba(var(--abyss-accent), 0.88) !important;
+}
+
+/* Active / played / link states */
+.paper-icon-button-light:hover,
+.raised.homeLibraryButton:hover,
+.button-flat:hover,
+.playstatebutton-icon-played,
+.ratingbutton-icon-withrating,
+.paper-icon-button-light:hover:not(:disabled),
+.emby-tab-button:hover,
+.selectLabelFocused,
+.inputLabelFocused,
+.textareaLabelFocused,
+.buttonActive,
+.button-link {
+    color: rgb(var(--abyss-accent));
+}
+
+#itemDetailPage .button-link {
+    text-align: left;
+}
+
+.ratingbutton-icon-withrating {
+    color: rgb(249, 38, 114) !important;
+}
+
+/* Theme user setting tab buttons */
+div[data-role="controlgroup"] a.ui-btn-active {
+    background: rgba(0, 0, 0, 0.5) !important;
+    color: white !important;
+}
+
+div[data-role="controlgroup"] a[data-role="button"] {
+    display: table-cell !important;
+    margin: 0 !important;
+}
+
+/* Home Library Buttons */
+
+.homeLibraryButton {
+    min-width: 12em;
+    margin: 0.4em;
+    width: auto !important;
+}
+
+.raised.homeLibraryButton {
+    background: rgba(0, 0, 0, 0.3) !important;
+    transition: background 0.37s var(--abyss-ease),
+        border-color 0.37s var(--abyss-ease),
+        box-shadow 0.37s var(--abyss-ease);
+    border: solid 1px rgba(var(--abyss-accent), 0) !important;
+}
+
+.raised.homeLibraryButton:hover {
+    background: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Dialogs & Overlays */
+
+.playerStats-stats,
+.upNextContainer,
+.dialog,
+.toast {
+    border-radius: 24px !important;
+}
+
+.iconOsd {
+    right: 24px;
+    top: 8.5%;
+    border-radius: 18px !important;
+}
+
+.iconOsdIcon {
+    margin: .5em .63em 0 .63em;
+}
+
+.iconOsdProgressOuter {
+    margin: 1.5em .25em 0.35em;
+}
+
+.formDialogHeader {
+    border-top-left-radius: var(--abyss-radius);
+    border-top-right-radius: var(--abyss-radius);
+}
+
+.formDialogFooter {
+    border-bottom-left-radius: var(--abyss-radius);
+    border-bottom-right-radius: var(--abyss-radius);
+}
+
+.formDialogFooter-clear,
+.formDialogHeader-clear,
+.innerCardFooterClear {
+    background-color: transparent !important;
+}
+
+.formDialogContent {
+    margin-bottom: 6.2em;
+}
+
+.dialogContentInner {
+    padding: .5em 1em 1em;
+    padding-right: 1em;
+    padding-left: 1em;
+}
+
+/* Cards */
+
+.visualCardBox,
+.cardImageContainer {
+    box-shadow: none;
+}
+
+.cardBox-bottompadded {
+    margin-bottom: 0.6em !important;
+}
+
+.cardOverlayContainer {
+    border-radius: var(--abyss-radius) !important;
+    border: solid 1px rgba(var(--abyss-accent), 0.0) !important;
+    transition: border-color 0.15s var(--abyss-ease) !important;
+}
+
+
+.button-submit,
+.cardOverlayContainer:hover,
+.dialog,
+.toast,
+.upNextContainer,
+.playerStats-stats,
+.raised.homeLibraryButton:hover {
+    border: solid 1px rgba(245, 245, 247, 0.2) !important;
+}
+
+.cardPadder {
+    background-color: #0000 !important;
+    box-shadow: none !important;
+    border-radius: var(--abyss-radius) !important;
+}
+
+.card.show-animation:focus>.cardBox {
+    -webkit-transform: scale(1.1);
+    transform: scale(1.1);
+    transition: transform 0.37s var(--abyss-ease) !important;
+}
+
+
+
+/* Card Indicators */
+.indicator {
+    border: 0.5px solid rgba(0, 0, 0, 0.1);
+}
+
+.cardIndicators,
+.listItemIndicators {
+    right: .225em;
+    top: .225em;
+    padding: 2px;
+}
+
+.mediaSourceIndicator {
+    left: 0.5em;
+    top: 0.5em;
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: none;
+    border-radius: var(--abyss-radius);
+}
+
+.innerCardFooter {
+    margin: .5em;
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: none;
+}
+
+.countIndicator {
+    background: rgba(var(--abyss-accent), 0.8);
+    box-shadow: none;
+    border-radius: 10px !important;
+    padding: 4px;
+    font-weight: bolder;
+}
+
+.playedIndicator {
+    background: rgb(var(--abyss-accent));
+    box-shadow: none;
+    border-radius: 10px !important;
+    padding: 4px;
+    font-weight: bolder;
+}
+
+.cardOverlayButton-br button[title="Watched"] .MuiSvgIcon-root[data-testid="CheckIcon"] {
+    border-radius: 8px;
+    background: rgb(var(--abyss-accent));
+    color: black;
+}
+
+.cardOverlayButton-br.cardIndicators {
+    bottom: 0;
+    position: absolute;
+}
+
+/* Indicators & Progress */
+
+.missingIndicator,
+.unairedIndicator {
+    background: #ae3030eb;
+    padding: .3em .6em;
+    color: #fff;
+}
+
+.transcodingProgress>div,
+.itemProgressBarForeground {
+    background-color: rgba(var(--abyss-accent), 0.3);
+}
+
+.playbackProgress>div {
+    background-color: rgba(var(--abyss-accent), 0.75);
+}
+
+.backgroundProgress>div {
+    background: rgba(0, 0, 0, 0);
+    background-color: #0000;
+}
+
+.itemProgressBar {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+/* Sliders */
+
+.mdl-slider-background-lower {
+    background-color: rgb(var(--abyss-accent));
+}
+
+.mdl-slider::-moz-range-thumb {
+    border-radius: 50%;
+    background: rgb(var(--abyss-accent));
+}
+
+.mdl-slider::-ms-thumb {
+    border-radius: 50%;
+    background: rgb(var(--abyss-accent));
+}
+
+.mdl-slider::-webkit-slider-thumb {
+    border-radius: 50%;
+    background: rgb(var(--abyss-accent));
+}
+
+.sliderMarker {
+    width: 3px;
+    border-radius: 2px;
+}
+
+/* Toggle Switches */
+
+.mdl-switch__input:checked+.mdl-switch__label+.mdl-switch__trackContainer>.mdl-switch__track {
+    background: rgba(var(--abyss-accent), 0.5);
+}
+
+.mdl-switch__input:checked+.mdl-switch__label+.mdl-switch__trackContainer>.mdl-switch__thumb {
+    background: rgb(var(--abyss-accent));
+}
+
+/* Spinner */
+
+.mdl-spinner__layer-1 {
+    border-color: rgb(var(--abyss-accent));
+}
+
+.mdl-spinner__layer-2 {
+    border-color: rgba(128, 128, 128, 1);
+}
+
+.mdl-spinner__layer-3 {
+    border-color: rgba(40, 40, 40, 1);
+}
+
+.mdl-spinner__layer-4 {
+    border-color: rgba(0, 0, 0, 1);
+}
+
+/* Progress Ring */
+
+.progressring-spiner {
+    border-color: rgb(var(--abyss-accent)) !important;
+    border-width: .35em;
+}
+
+.progressring {
+    margin: .4em;
+}
+
+.progressring-bg {
+    display: none;
+}
+
+/* Lists */
+
+.listItem {
+    padding-left: 1em;
+    margin-bottom: 2px !important;
+}
+
+.listItem bdi:first-of-type {
+    font-weight: 500;
+    font-variation-settings: "wght" 500;
+    transition: color 0.3s ease;
+}
+
+.listItem bdi p {
+    font-weight: 400 !important;
+    font-variation-settings: "wght" 400 !important;
+}
+
+.listItem:hover bdi:first-of-type {
+    font-weight: 600;
+    font-variation-settings: "wght" 600;
+}
+
+.listItem:hover bdi p,
+.listItem:hover bdi p::before {
+    font-weight: 400 !important;
+    font-variation-settings: "wght" 400 !important;
+}
+
+.listItem-border {
+    border-color: rgba(var(--abyss-accent), 0) !important;
+}
+
+.listItemIcon {
+    background: #0000 !important;
+    border-radius: var(--abyss-radius) !important;
+}
+
+.listItem-indexnumberleft {
+    margin: 1em;
+}
+
+.listItemImageButton {
+    margin: auto;
+    font-size: 1.6em !important;
+    border-radius: var(--abyss-radius) !important;
+}
+
+.listItemImageButton-icon {
+    padding: 0;
+}
+
+.listItemImageButton:hover {
+    color: rgb(var(--abyss-accent));
+}
+
+.secondary.listItem-overview.listItemBodyText {
+    height: unset !important;
+    margin: 0;
+}
+
+.listItem:hover,
+.listItem:hover .secondary,
+.listItem:hover .listItem-secondaryText,
+.listItem:hover p,
+.listItem:hover span,
+.listItem:hover div,
+.listItem:hover .runtime,
+.listItem:hover .starIcon::before,
+.listItem:hover .starRatingContainer,
+.listItem:hover .listItem-overview {
+    color: #121212b7 !important;
+}
+
+.listItem:hover,
+.listItem:hover .listItemBodyText {
+    color: #121212 !important;
+}
+
+.listItem:hover .material-icons,
+.listItem:hover .listItemImageButton {
+    color: #121212 !important;
+}
+
+.listItem:hover .countIndicator,
+.listItem:hover .playedIndicator {
+    background: rgba(0, 0, 0, 0.15);
+    color: #121212 !important;
+}
+
+.listItem:hover .itemProgressBarForeground {
+    background-color: rgba(18, 18, 18, 0.6) !important;
+}
+
+.listItem:hover .itemProgressBar {
+    background: rgba(18, 18, 18, 0.2) !important;
+}
+
+.listItem:hover .ratingbutton-icon-withrating {
+    color: rgb(249, 38, 114) !important;
+}
+
+.listItem:hover .listItemImageButton-icon {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Form Inputs */
+#homeScreenPreferencesPage,
+#languagePreferencesPage {
+    & form {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    & .button-submit {
+        width: 97%;
+        align-self: center !important;
+    }
+}
+
+#quickConnectPreferencesPage .inputContainer {
+    text-align: center;
+}
+
+.emby-input,
+.emby-textarea {
+    padding: .4em .55em;
+}
+
+.emby-textarea {
+    font-family: monospace;
+    font-size: 10pt;
+}
+
+.emby-select {
+    padding: .35em 1.9em .35em .35em;
+}
+
+.selectArrow {
+    margin-top: 1.05em;
+}
+
+.itemSelectionPanel,
+.checkboxOutline,
+.emby-input,
+.emby-textarea,
+.emby-select-withcolor,
+.checkboxOutline:focus,
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select-withcolor:focus {
+    border: 1px solid rgba(40, 40, 40, 0.8);
+}
+
+.checkboxOutline {
+    border-color: rgba(var(--abyss-accent), 0.3) !important;
+    transition: background 0.2s var(--abyss-ease),
+        border-color 0.2s var(--abyss-ease);
+}
+
+input[type="checkbox"]:checked~.checkboxOutline,
+input[type="checkbox"]:checked+.checkboxOutline {
+    background: rgb(var(--abyss-accent)) !important;
+    border-color: rgb(var(--abyss-accent)) !important;
+}
+
+.checkboxIcon {
+    color: #121212 !important;
+}
+
+input[type="checkbox"]:focus~.checkboxOutline,
+input[type="checkbox"]:focus+.checkboxOutline {
+    outline: 2px solid rgba(var(--abyss-accent), 0.4) !important;
+    outline-offset: 2px;
+}
+
+#txtQuickConnectCode {
+    font-size: xxx-large;
+    font-weight: 900;
+    letter-spacing: 12px;
+    text-align: center;
+    margin-top: 12px;
+}
+
+/* Paper / Table */
+
+.sessionCardFooter {
+    border: none;
+}
+
+#user_usage_report_table,
+.detailTable {
+    background: rgba(0, 0, 0, .5);
+}
+
+.detailTableBodyRow-shaded {
+    background: #0000 !important;
+}
+
+/* Sync Play */
+
+.syncPlayIconCircle {
+    color: rgb(var(--abyss-accent)) !important;
+    text-shadow: none !important;
+}
+
+/* Subtitle Preview */
+
+.subtitleappearance-preview {
+    background: linear-gradient(140deg, rgb(var(--abyss-accent)), #111) !important;
+}
+
+.subtitleappearance-preview #sliderVertical {
+    margin: 24px !important;
+}
+
+.subtitle {
+    padding-left: 0 !important;
+}
+
+/* Others */
+#userProfilePage .readOnlyContent,
+.readOnlyContent .verticalSection,
+#languagePreferencesPage .settingsContainer .verticalSection,
+.subtitleAppearanceSection,
+.homeScreenSettingsContainer .perLibrarySettings,
+.homeScreenSettingsContainer .verticalSection-extrabottompadding,
+.settingsContainer .MuiStack-root .MuiStack-root {
+    padding: 16px;
+    background-color: rgba(var(--abyss-glass-tint), 0.69);
+    border-radius: 32px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border: solid 1px rgba(245, 245, 247, 0.2) !important;
+}
+
+.settingsContainer .MuiStack-root .MuiStack-root .MuiStack-root {
+    border-radius: 12px !important;
+    padding: 0 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 8px !important;
+}
+
+.homeScreenSettingsContainer .verticalSection-extrabottompadding .verticalSection {
+    padding: 0 !important;
+    border-radius: 0;
+    background: none !important;
+    box-shadow: none;
+    border: none !important;
+}
+
+.homeScreenSettingsContainer .perLibrarySettings {
+    margin-bottom: 36px !important;
+}
+
+.homeScreenSettingsContainer .paperList {
+    padding: 12px;
+    background-color: rgba(var(--abyss-glass-tint), 0.69);
+    border-radius: 24px !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    margin: 0 !important;
+}
+
+.readOnlyContent .adminSection {
+    border-radius: 32px 32px 6px 6px !important;
+    margin-bottom: 12px !important;
+}
+
+.readOnlyContent .userSection {
+    border-radius: 6px 6px 32px 32px !important;
+}
+
+.readOnlyContent .userSection .sectionTitle {
+    padding-top: 0 !important;
+}
+
+#userProfilePage .readOnlyContent {
+    padding: 0 !important;
+}
+
+#userProfilePage .readOnlyContent div {
+    align-items: baseline !important;
+    margin-right: 12px !important;
+}
+
+#image,
+#uploadImage {
+    border-radius: 24px !important;
+    margin: 12px !important;
+}
+
+#quickConnectPreferencesPage {
+    justify-items: center;
+}
+
+.itemSelectionPanel {
+    padding: 12px !important;
+}
+
+.selectionCommandsPanel {
+    padding: 1.5em 24px !important;
+}
+
+.selectionCommandsPanel * {
+    color: rgb(var(--abyss-accent));
+}
+
+[dir=ltr] .playerStats-stats {
+    padding: 1em 3em 2em 2em;
+}
+
+
+.playerStats-stat {
+    align-items: baseline;
+}
+
+.playerStats-stat-header {
+    font-size: medium !important;
+}
+
+.playerStats-stat-label {
+    opacity: 0.5;
+    padding-bottom: 2px;
+}
+
+.playerStats-stat-value {
+    font-family: monospace;
+    font-size: medium;
+}
+
+.playerStats-closeButton {
+    margin: 10px;
+}
+
+[dir="ltr"] .upNextContainer {
+    margin: 0px 2em 10.4em 0px;
+}
+
+#castCollapsible,
+#scenesCollapsible,
+#similarCollapsible,
+.moreFromSeasonSection {
+    overflow: hidden;
+}
+
+.playstatebutton-icon-played::before {
+    background-color: rgba(var(--abyss-accent), 0.8);
+    border-radius: 8px;
+    color: #000;
+}
+
+.listItem-content:hover .playstatebutton-icon-played::before {
+    background-color: #000;
+    color: rgba(var(--abyss-accent), 0.8);
+}
+
+.listItem-content:hover .playedIndicator {
+    background: rgba(var(--abyss-accent));
+    color: #121212 !important;
+}
+
+
+/* 7. ROUNDED CORNERS */
+
+.missingIndicator,
+.unairedIndicator,
+.detailTable,
+.primaryImageWrapper>img,
+.toast,
+.paperList,
+.cardContent,
+.sessionNowPlayingInnerContent,
+.subtitleappearance-preview,
+.listItemImage,
+.listItemImageButton,
+.listItemButton,
+.listItem,
+.cardImage,
+.fab,
+.raised,
+.multiSelectCheckboxOutline,
+.itemSelectionPanel,
+.cardContent-button,
+.cardContent-shadow,
+.itemDetailImage,
+.cardImageContainer,
+.listItemIcon,
+.blurhash-canvas,
+.countIndicator,
+.playedIndicator,
+.listItem-border,
+.visualCardBox,
+.chapterThumbTextContainer,
+.chapterThumbContainer,
+.chapterThumb,
+.emby-input,
+.emby-textarea,
+.nowPlayingPageImage,
+.upNextDialog-poster-img,
+.cardOverlayButtonIcon,
+.innerCardFooter {
+    border-radius: var(--abyss-radius) !important;
+}
+
+.osdPoster img {
+    border-radius: var(--abyss-radius);
+    border: none;
+}
+
+div[data-role="controlgroup"] a[data-role="button"]:first-child {
+    border-bottom-left-radius: var(--abyss-radius);
+    border-top-left-radius: var(--abyss-radius);
+}
+
+div[data-role="controlgroup"] a[data-role="button"]:last-child {
+    border-bottom-right-radius: var(--abyss-radius);
+    border-top-right-radius: var(--abyss-radius);
+}
+
+#dashboardPage .cardContent,
+#dashboardPage .sessionNowPlayingInnerContent {
+    border-radius: var(--abyss-radius) var(--abyss-radius) 0 0 !important;
+}
+
+#divVirtualFolders .cardImageContainer,
+#divVirtualFolders .cardContent {
+    border-radius: var(--abyss-radius) var(--abyss-radius) 0 0 !important;
+}
+
+#userProfilesPage .cardImage,
+#userProfilesPage .cardContent {
+    border-radius: var(--abyss-radius) var(--abyss-radius) 0 0 !important;
+}
+
+[dir=ltr] .emby-select,
+#inputTextColor,
+.checkboxOutline {
+    border-radius: 8px !important;
+}
+
+.dialog-fullscreen {
+    border-radius: 8px !important;
+}
+
+.upNextContainer,
+.playerStats,
+.playerStats-stats {
+    border-radius: 24px !important;
+}
+
+.detailImageContainer .cardImageContainer,
+.detailImageContainer .card {
+    border-radius: 24px !important;
+}
+
+/* 8. MEDIA PLAYER */
+
+.nowPlayingPageImage {
+    border: none;
+}
+
+.osdPoster img {
+    border-radius: var(--abyss-radius);
+    border: none;
+}
+
+.startTimeText,
+.endTimeText {
+    width: 3.4em;
+    display: block;
+    text-align: center;
+}
+
+.osdTitle {
+    margin-left: 0.5em;
+}
+
+.skinHeader.osdHeader {
+    height: 5em;
+}
+
+.osdTextContainer {
+    margin: 0 !important;
+    margin-top: 0.2em !important;
+    padding-left: 0.5em !important;
+    padding-right: 0.5em !important;
+}
+
+.nowPlayingBarCurrentTime {
+    width: 6em;
+}
+
+.upNextDialog-countdownText {
+    color: rgb(var(--abyss-accent));
+}
+
+.iconOsdProgressInner {
+    background: rgb(var(--abyss-accent));
+}
+
+/* Chapter thumb */
+.chapterThumb {
+    height: 14vh;
+    min-width: 14vh;
+    box-shadow: 0 0 1.9vh #000;
+}
+
+.chapterThumbText {
+    font-size: 1em;
+}
+
+.chapterThumbTextContainer {
+    right: auto;
+    bottom: 4px;
+    padding: .25em 0.7em;
+}
+
+.chapterThumbContainer {
+    box-shadow: 0 0 1.9vh #000;
+}
+
+.sliderBubble {
+    background: #0000;
+    -webkit-transform: translate3d(-50%, -108%, 0);
+    transform: translate3d(-50%, -108%, 0);
+}
+
+/* Playing Bar */
+.nowPlayingBarTop {
+    margin-top: 24px;
+}
+
+.videoOsdBottom .osdControls,
+.nowPlayingBar {
+    border-radius: 24px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    padding: 12px;
+}
+
+.nowPlayingBar .nowPlayingImage {
+    width: 2.91em;
+    border-radius: 8px;
+}
+
+.nowPlayingBarPositionContainer {
+    top: -1.5em;
+    padding: 0 8px;
+}
+
+.nowPlayingBarInfoContainer {
+    margin-left: 8px;
+}
+
+body:has(#videoOsdPage) .skinHeader .MuiTypography-root.MuiTypography-body1 {
+    font-size: large;
+    font-weight: 500;
+    -webkit-backdrop-filter: blur(var(--abyss-glass-blur));
+    backdrop-filter: blur(var(--abyss-glass-blur));
+    padding: 4px 12px;
+    border-radius: 12px;
+}
+
+.videoOsdBottom {
+    padding: 0 !important;
+    margin: 24px !important;
+    border-radius: 24px;
+    background: none !important;
+}
+
+.osdTimeText {
+    margin-left: 0 !important;
+    opacity: 0.5;
+}
+
+/* Track selector */
+.trackSelections .selectContainer .detailTrackSelect {
+    padding: .5em 1.9em .5em .5em;
+}
+
+.trackSelections .selectContainer .selectArrowContainer .selectArrow {
+    margin-top: .2em;
+}
+
+.trackSelections .selectContainer {
+    align-items: center;
+}
+
+/* Slider track rounding */
+.mdl-slider-background-flex,
+.mdl-slider-background-flex-inner,
+.mdl-slider-background-upper,
+.mdl-slider-background-lower {
+    border-radius: 2px;
+}
+
+
+/* 9. DASHBOARD & ADMIN */
+
+.dashboardSection h3 {
+    margin: .5em 0em .5em .5em;
+}
+
+.dashboardSection .sectionTitleTextButton>.material-icons.material-icons {
+    margin-top: .5em;
+    margin-bottom: .5em;
+    margin-right: .2em;
+}
+
+#dashboardPage .playbackProgress>div {
+    background-color: rgba(var(--abyss-accent), 0.75) !important;
+}
+
+#dashboardPage .transcodingProgress>div {
+    background-color: rgba(var(--abyss-accent), 0.35) !important;
+}
+
+.navMenuOption-selected {
+    background: rgb(var(--abyss-accent)) !important;
+    color: #121212 !important;
+}
+
+
+/* 10. ITEM DETAIL PAGE */
+
+.mainDetailButtons {
+    font-size: 120%;
+}
+
+.hide+.detailPageWrapperContainer .itemName {
+    display: block !important;
+}
+
+.sectionTitleTextButton:hover {
+    color: transparent;
+}
+
+/* Progress bars on item pages */
+#indexPage .innerCardFooterClear,
+.libraryPage .innerCardFooterClear,
+#itemDetailPage .innerCardFooterClear {
+    background-color: transparent !important;
+    box-shadow: none;
+}
+
+#indexPage .itemProgressBarForeground,
+.libraryPage .itemProgressBarForeground,
+#itemDetailPage .itemProgressBarForeground,
+#indexPage .itemProgressBar,
+.libraryPage .itemProgressBar,
+#itemDetailPage .itemProgressBar {
+    border-radius: var(--abyss-radius);
+}
+
+#indexPage .itemProgressBarForeground,
+.libraryPage .itemProgressBarForeground,
+#itemDetailPage .itemProgressBarForeground {
+    background-color: rgba(var(--abyss-accent), 0.95) !important;
+}
+
+#indexPage .itemProgressBar,
+.libraryPage .itemProgressBar,
+#itemDetailPage .itemProgressBar {
+    height: 7px;
+    background: rgba(0, 0, 0, 0.4);
+    margin: .5em .8em;
+}
+
+#itemDetailPage .detailButton {
+    padding: 8px !important;
+    margin-right: 8px !important;
+}
+
+#itemDetailPage .btnPlay {
+    background: rgba(255, 255, 255, 0.95);
+    color: #111;
+    max-width: none !important;
+}
+
+#itemDetailPage .btnPlay:hover {
+    background: #fff;
+    color: #111 !important;
+    transform: scale(1.03);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
+}
+
+#itemDetailPage .btnPlay .detailButton-content {
+    flex-direction: row !important;
+}
+
+#itemDetailPage .btnReplay {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+#itemDetailPage .btnReplay:hover {
+    background: rgba(255, 255, 255, 1);
+    color: rgba(0, 0, 0, 0.9) !important;
+    transform: scale(1.05);
+}
+
+#itemDetailPage:has(.btnReplay.hide) .btnPlayTrailer {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+#itemDetailPage:has(.btnReplay.hide) #itemDetailPage .btnPlayTrailer:hover {
+    background: rgba(255, 255, 255, 1);
+    color: rgba(0, 0, 0, 0.9) !important;
+    transform: scale(1.05);
+}
+
+/* 11. LOGIN PAGE */
+
+#loginPage {
+    background-size: cover !important;
+}
+
+#loginPage .readOnlyContent,
+#loginPage form {
+    max-width: 22em;
+}
+
+#loginPage h1 {
+    display: none;
+}
+
+#loginPage .padded-left.padded-right.padded-bottom-page {
+    margin-top: 8em;
+}
+
+#loginPage .raised.cancel.block.btnForgotPassword.emby-button {
+    margin-top: 0.8em;
+    background: rgba(var(--abyss-accent), 0.0) !important;
+}
+
+#loginPage .raised.cancel.block.btnForgotPassword.emby-button:hover {
+    color: rgb(var(--abyss-accent)) !important;
+}
+
+.manualLoginForm {
+    border-radius: 24px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border: solid 1px rgba(245, 245, 247, 0.2) !important;
+    padding: 24px 12px 7px;
+    margin-bottom: 24px;
+}
+
+
+/* 12. CAST THUMBNAILS (responsive sizing) */
+
+.layout-desktop #castContent .card.overflowPortraitCard,
+.layout-desktop #guestCastContent .card.overflowPortraitCard {
+    width: 10vw !important;
+    font-size: 90% !important;
+}
+
+.layout-desktop #castContent .cardScalable,
+.layout-desktop #guestCastContent .cardScalable {
+    width: calc(10vw - 0.6em) !important;
+    height: calc(14vw - 0.6em) !important;
+}
+
+.layout-tablet #castContent .card.overflowPortraitCard,
+.layout-tablet #guestCastContent .card.overflowPortraitCard {
+    width: 17vw !important;
+    font-size: 90% !important;
+}
+
+.layout-tablet #castContent .cardScalable,
+.layout-tablet #guestCastContent .cardScalable {
+    width: calc(17vw - 0.6em) !important;
+    height: calc(12vw - 0.6em) !important;
+}
+
+.layout-mobile #castContent .card.overflowPortraitCard,
+.layout-mobile #guestCastContent .card.overflowPortraitCard {
+    width: 35vw !important;
+    font-size: 90% !important;
+}
+
+.layout-mobile #castContent .cardScalable,
+.layout-mobile #guestCastContent .cardScalable {
+    width: calc(35vw - 0.6em) !important;
+    height: calc(35vw - 0.6em) !important;
+}
+
+.layout-mobile .innerCardFooterClear {
+    padding-right: 24px !important;
+}
+
+.layout-mobile .noItemsMessage.centerMessage {
+    font-size: 28px;
+}
+
+.layout-mobile .centerMessage {
+    width: 90% !important;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+
+    .layout-mobile #castContent .card.overflowPortraitCard,
+    .layout-mobile #guestCastContent .card.overflowPortraitCard {
+        width: 31.2vw !important;
+        font-size: 90% !important;
+    }
+
+    .layout-mobile #castContent .cardScalable,
+    .layout-mobile #guestCastContent .cardScalable {
+        width: calc(31.2vw - 0.6em) !important;
+        height: calc(31.2vw - 0.6em) !important;
+    }
+
+    .layout-mobile .innerCardFooterClear {
+        padding-right: 24px !important;
+    }
+}
+
+/* 13. RESPONSIVE / MEDIA QUERIES */
+
+/* Mobile layout tweaks */
+
+.layout-mobile .detailPagePrimaryContainer {
+    background: transparent;
+}
+
+.layout-mobile .adminDrawerLogo {
+    border-bottom: none;
+}
+
+.layout-mobile #itemDetailPage .parentName,
+.layout-mobile #itemDetailPage .parentNameLast,
+.layout-mobile #itemDetailPage .itemName.subtitle {
+    text-align: left;
+    justify-content: left;
+}
+
+.layout-mobile #itemDetailPage .mainDetailButtons,
+.layout-mobile #itemDetailPage .itemMiscInfo {
+    justify-content: left;
+}
+
+.layout-mobile .itemBackdrop {
+    position: relative;
+    background-size: cover;
+    background-position: center 20%;
+    background-repeat: no-repeat;
+    margin-top: 0;
+    z-index: 0;
+    -webkit-mask-image:
+        linear-gradient(to bottom, black 40%, transparent 100%),
+        linear-gradient(to right, transparent 0%, black 25%, black 70%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, black 8%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to bottom, black 40%, transparent 100%),
+        linear-gradient(to right, transparent 0%, black 25%, black 70%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, black 8%);
+    mask-composite: intersect;
+}
+
+.layout-mobile .detailLogo {
+    margin-top: -15vh;
+    margin-bottom: 4vh !important;
+    margin-left: 40vw !important;
+    width: 50vw !important;
+}
+
+.layout-mobile .sectionTitleTextButton>.material-icons {
+    padding-top: .2em;
+}
+
+.layout-mobile .listItemImageButton {
+    background: rgba(0, 0, 0, 0);
+}
+
+.layout-mobile .sectionTitle {
+    padding-top: 0em;
+}
+
+.layout-mobile #itemDetailPage .itemName.infoText.parentNameLast {
+    display: block;
+}
+
+.layout-mobile :not(.sectionTitleContainer-cards)>.sectionTitle-cards {
+    padding-top: 0em;
+}
+
+/* TV Layout */
+
+.card:focus .cardBox.visualCardBox,
+.card:focus .cardBox:not(.visualCardBox) .cardScalable {
+    border-radius: 24px !important;
+    border: 0.3em solid rgb(var(--abyss-accent)) !important;
+    transition: all 0.5s !important;
+}
+
+.layout-tv .pageTitle,
+.layout-tv .cardText {
+    font-size: revert;
+}
+
+.layout-tv .emby-tab-button {
+    padding: 0.3em 1.2em;
+    margin: 4px;
+}
+
+.layout-tv .sliderMarker {
+    height: 24px !important;
+}
+
+.layout-tv .chapterThumbContainer {
+    transform: scale(1.5) !important;
+    top: -72px !important;
+}
+
+.emby-button.show-focus:focus,
+.headerButton.show-focus:focus,
+.actionSheetMenuItem.show-focus:focus {
+    background: rgb(var(--abyss-accent)) !important;
+    color: #121212 !important;
+}
+
+.headerButton.show-focus:focus,
+.raised.button-submit.emby-button.show-focus:focus {
+    transform: scale(1.02) !important;
+    transition: transform 0.3s !important;
+    margin-top: .4em !important;
+    margin-bottom: .4em !important;
+}
+
+.headerUserButton.show-focus:focus {
+    transform: none !important;
+}
+
+#itemDetailPage .emby-button.show-focus:focus {
+    transform: scale(1.1) !important;
+    padding: 0 .4em;
+    margin: .4em;
+    border-radius: 10px;
+    background: rgb(var(--abyss-accent)) !important;
+    color: #121212 !important;
+}
+
+.emby-tab-button.show-focus {
+    background: transparent;
+    transform: none !important;
+    color: #999;
+}
+
+.emby-button.emby-tab-button.show-focus:focus {
+    background: transparent !important;
+    transform: none !important;
+    border-color: rgb(var(--abyss-accent));
+    color: rgb(var(--abyss-accent)) !important;
+}
+
+.emby-tab-button.show-focus:focus .emby-button-foreground {
+    transform: scale(1.1) !important;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.emby-tab-button.show-focus:focus.emby-tab-button-active {
+    background: rgb(var(--abyss-accent)) !important;
+    color: #121212 !important;
+    border-color: transparent !important;
+    border-radius: 50px;
+}
+
+.emby-select-withcolor {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.libraryPage .paper-icon-button-light.show-focus:focus,
+#videoOsdPage .paper-icon-button-light.show-focus:focus {
+    background: rgb(var(--abyss-accent)) !important;
+    color: #121212 !important;
+    padding: 4px !important;
+}
+
+/* Desktop layout & TV*/
+.layout-desktop #itemDetailPage .btnPlay,
+.layout-tv #itemDetailPage .btnPlay {
+    margin-right: 12px !important;
+    padding: .4em 1.4em .4em 1em !important;
+}
+
+.layout-desktop #itemDetailPage .btnPlay .detailButton-content::after,
+.layout-tv #itemDetailPage .btnPlay .detailButton-content::after {
+    content: "Play";
+    margin-left: 0.45em;
+    font-weight: 700;
+    font-size: 0.9em;
+}
+
+.layout-desktop #itemDetailPage:has(.btnReplay:not(.hide)) .btnPlay .detailButton-content::after,
+.layout-tv #itemDetailPage:has(.btnReplay:not(.hide)) .btnPlay .detailButton-content::after {
+    content: "Resume";
+}
+
+.layout-tv .detailImageContainer .card,
+.layout-desktop .detailImageContainer .card {
+    position: fixed !important;
+    top: 15% !important;
+}
+
+.layout-tv .detailPageSecondaryContainer.padded-left,
+.layout-desktop .detailPageSecondaryContainer.padded-left {
+    padding-left: max(env(safe-area-inset-left), 32.45vw);
+}
+
+
+
+.withSectionTabs .headerTop {
+    width: 100% !important;
+    align-self: center !important;
+}
+
+@media (max-width: 100em) {
+    .withSectionTabs .headerTop {
+        padding-bottom: 0;
+    }
+}
+
+@media all and (min-width: 75em) {
+    .cardOverlayFab-primary {
+        background-color: #00000000;
+    }
+
+    .cardOverlayButtonIcon {
+        background-color: #00000000 !important;
+    }
+
+    .cardOverlayContainer {
+        background-color: rgba(0, 0, 0, 0.7);
+    }
+
+    .headerTabs.sectionTabs {
+        margin-top: -4.9em !important;
+    }
+}
+
+@media all and (max-width: 75em) {
+    .cardOverlayFab-primary {
+        background-color: #00000000;
+    }
+
+    .cardOverlayButtonIcon {
+        background-color: #00000000 !important;
+    }
+
+    .cardOverlayContainer {
+        background-color: rgba(0, 0, 0, 0.7);
+    }
+
+    .cardOverlayButton {
+        padding: 0.25em;
+    }
+}
+
+/* Tablets (mobile layout): clear the absolutely positioned detail image (left 5% + max-width 30vw) */
+@media screen and (min-width: 768px) {
+    .layout-mobile .detailRibbon {
+        padding-left: calc(35vw + 1.5rem) !important;
+    }
+
+    .layout-mobile #itemDetailPage .itemName.originalTitle {
+        text-align: left;
+    }
+}
+
+@media all and (max-width: 26em) {
+    .homeLibraryButton {
+        min-width: 45%;
+        width: auto !important;
+    }
+
+    .pageTitle {
+        font-size: medium !important;
+        font-weight: 500;
+        padding: 0 6px !important;
+    }
+
+    .sectionTitle {
+        font-size: 1.2em;
+        font-weight: 500;
+    }
+
+    .headerLeft,
+    .headerRight {
+        padding: 0 12px;
+    }
+
+    .detailImageContainer .cardImageContainer,
+    .detailImageContainer .card {
+        border-radius: 12px !important;
+    }
+
+    .emby-tab-button {
+        padding: 0.4em 1.2em;
+    }
+
+    .paper-icon-button-light>.material-icons {
+        font-size: 1.4em !important;
+    }
+
+    .paper-icon-button-light {
+        padding: 8px;
+    }
+
+    .btnPause {
+        position: fixed !important;
+        left: 42vw;
+        transform: translateY(-45vh);
+        font-size: 2em;
+    }
+
+    .MuiDrawer-paper {
+        width: 60vw;
+    }
+}
+
+@media screen and (max-height: 26em) and (orientation: landscape) {
+    .pageTitle {
+        font-size: large !important;
+    }
+
+    .btnPause {
+        position: fixed !important;
+        left: 42vw;
+        transform: translateY(-45vh);
+        font-size: 2em;
+        backdrop-filter: blur(15px) !important;
+        background-color: rgba(var(--abyss-glass-tint), 0.69) !important;
+        border-radius: 20px !important;
+    }
+
+    body:has(#indexPage.homePage:not(.hide)) .headerTabs.sectionTabs {
+        margin-top: -4.9em !important;
+    }
+}
+
+@media all and (min-width: 100em) {
+    .button-flat {
+        margin: .2em !important;
+        padding: .85em !important;
+    }
+
+    .listItemImage.listItemImage-large.itemAction.lazy {
+        height: 160px !important;
+    }
+
+    .listItem-content {
+        height: unset !important;
+    }
+}
+
+@media all and (max-width: 100em) {
+    .mainDetailButtons {
+        font-size: 155%;
+    }
+
+    .listItemImage.listItemImage-large.itemAction.lazy {
+        height: 160px !important;
+    }
+
+    .listItem-content {
+        height: unset !important;
+    }
+
+    .secondary.listItem-overview.listItemBodyText {
+        height: unset !important;
+        margin: 0;
+    }
+
+    #indexPage .itemProgressBar,
+    .libraryPage .itemProgressBar,
+    #itemDetailPage .itemProgressBar {
+        margin-right: .8em;
+    }
+}
+
+@media (min-aspect-ratio: 1.98/1) {
+    .detailImageContainer .card {
+        width: 21vw !important;
+    }
+
+    .detailRibbon {
+        padding-left: 28.45vw !important;
+    }
+
+    .detailPagePrimaryContent,
+    .layout-tv .detailPageSecondaryContainer.padded-left,
+    .layout-desktop .detailPageSecondaryContainer.padded-left {
+        padding-left: 28.45vw !important;
+    }
+
+    .detailPageContent {
+        padding-left: 28.45vw !important;
+    }
+}
+
+@media (min-aspect-ratio: 2.7/1) {
+    .detailImageContainer .card {
+        width: 16vw !important;
+    }
+
+    .detailRibbon {
+        padding-left: 23.45vw !important;
+    }
+
+    .detailPagePrimaryContent,
+    .layout-tv .detailPageSecondaryContainer.padded-left,
+    .layout-desktop .detailPageSecondaryContainer.padded-left {
+        padding-left: 23.45vw !important;
+    }
+
+    .detailPageContent {
+        padding-left: 23.45vw !important;
+    }
+}
+
+/* Backdrop filter support */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+
+    html[data-theme="dark"] .MuiDialog-paper,
+    .manualLoginForm,
+    .dialog,
+    .iconOsd,
+    .mainDrawer,
+    .toast,
+    .emby-tabs-slider,
+    .videoOsdBottom .osdControls,
+    .readOnlyContent .verticalSection,
+    .button-submit,
+    .upNextContainer,
+    .selectionCommandsPanel,
+    .playerStats-stats,
+    .appfooter,
+    html[data-theme="dark"] #displayPreferencesPage form button[type="submit"].MuiButton-root {
+        -webkit-backdrop-filter: blur(var(--abyss-glass-blur)) !important;
+        backdrop-filter: blur(var(--abyss-glass-blur)) !important;
+        background-color: rgba(var(--abyss-glass-tint), 0.69) !important;
+    }
+
+    .raised.cancel.block.btnForgotPassword.emby-button,
+    .btnQuick,
+    .pageTitle,
+    .videoOsdBottom,
+    .headerButton {
+        -webkit-backdrop-filter: blur(var(--abyss-glass-blur)) !important;
+        backdrop-filter: blur(var(--abyss-glass-blur)) !important;
+    }
+
+    .paper-icon-button-light:hover,
+    #itemDetailPage .itemProgressBar,
+    #dashboardPage .backgroundProgress>div {
+        backdrop-filter: blur(4px);
+    }
+
+    .indicator {
+        backdrop-filter: blur(2px);
+    }
+
+    @media all and (max-width: 75em) {
+        .cardOverlayButtonIcon {
+            background-color: rgba(0, 0, 0, 0.35) !important;
+            backdrop-filter: blur(4px);
+        }
+    }
+
+    #indexPage .itemProgressBar,
+    .libraryPage .itemProgressBar,
+    #itemDetailPage .itemProgressBar {
+        backdrop-filter: blur(4px);
+        background: rgba(0, 0, 0, 0.35) !important;
+    }
+
+    body:has(.nowPlayingBar:not(.hide)) .backgroundContainer.withBackdrop {
+        -webkit-backdrop-filter: blur(var(--abyss-glass-blur));
+        backdrop-filter: blur(var(--abyss-glass-blur));
+    }
+}
+
+/* Item container margins */
+.itemsContainer>.card>.cardBox {
+    margin-left: 0.6em !important;
+    margin-right: 0.8em;
+}
+
+/* Episode list image sizing */
+.listItemImage.listItemImage-large.itemAction.lazy {
+    transition: filter 0.15s var(--abyss-ease);
+    margin-top: 3px;
+    margin-bottom: 3px;
+}
+
+/* 14. SEARCH PAGE */
+
+.searchSuggestionsList .emby-button {
+    color: rgba(var(--abyss-accent), 0.6);
+    font-weight: 100;
+    font-size: 18px;
+    letter-spacing: 1px;
+    text-align: left;
+}
+
+#searchTextInput {
+    font-weight: bold;
+    font-size: 24px;
+    padding: 12px 18px;
+    letter-spacing: 1.1px;
+}
+
+.searchFieldsInner .inputLabel {
+    display: none;
+}
+
+.searchfields-icon {
+    align-self: center !important;
+}
+
+.verticalSection.searchSuggestions .sectionTitle {
+    display: none;
+}
+
+.verticalSection.searchSuggestions {
+    text-align: left !important;
+    padding: 12px 0 0 0 !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-height: calc(100vh - 190px);
+    overflow: hidden;
+}
+
+.searchSuggestionsList {
+    width: fit-content;
+    min-width: min(908px, calc(100vw - 70px));
+    padding-left: 50px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    max-height: 100%;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--abyss-accent), 0.5) transparent;
+}
+
+.searchSuggestionsList::-webkit-scrollbar {
+    width: 4px;
+}
+
+.searchSuggestionsList::-webkit-scrollbar-thumb {
+    background: rgba(var(--abyss-accent), 0.5);
+    border-radius: var(--abyss-radius);
+}
+
+.searchSuggestionsList::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.noItemsMessage.centerMessage {
+    font-weight: 100 !important;
+    font-size: 36px;
+    letter-spacing: 1.2px;
+    opacity: 0.8;
+}
+
+.centerMessage {
+    padding: 2em 0 !important;
+}
+
+@media all and (max-width: 50em) {
+    .searchSuggestionsList {
+        min-width: calc(100vw - 80px);
+        padding-left: 44px;
+    }
+}
+
+/* 15. ANIMATIONS & KEYFRAMES */
+
+html[data-theme="dark"] .MuiDrawer-root *,
+.playstatebutton-icon-played::before,
+.cardOverlayContainer,
+.cardOverlayButtonIcon,
+.cardOverlayButton,
+.paper-icon-button-light,
+.emby-tab-button,
+.emby-tab-button-active,
+.button-flat,
+.navMenuOption,
+.listItem,
+.actionSheetMenuItem {
+    transition: background 0.37s var(--abyss-ease),
+        color 0.37s var(--abyss-ease),
+        border-color 0.37s var(--abyss-ease),
+        opacity 0.37s var(--abyss-ease),
+        transform 0.37s var(--abyss-ease) !important;
+}
+
+.mainDrawer {
+    transition: transform 0.18s var(--abyss-ease-snappy) !important;
+}
+
+/* Favourite button heart animation — all contexts */
+@keyframes abyss-heart-pop {
+    0% {
+        transform: scale(1);
+    }
+
+    40% {
+        transform: scale(1.3);
+    }
+
+    70% {
+        transform: scale(0.95);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes abyss-heart-glow {
+    0% {
+        filter: drop-shadow(0 0 0px rgba(249, 38, 114, 0));
+    }
+
+    40% {
+        filter: drop-shadow(0 0 10px rgba(249, 38, 114, 0.9));
+    }
+
+    100% {
+        filter: drop-shadow(0 0 0px rgba(249, 38, 114, 0));
+    }
+}
+
+.ratingbutton-withrating .material-icons.favorite {
+    animation: abyss-heart-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) normal none,
+        abyss-heart-glow 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) normal none;
+}
+
+/* Section entrance animations, all pages */
+@keyframes abyss-section-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.settingsContainer .MuiStack-root .MuiStack-root,
+.verticalSection:nth-child(1) {
+    animation: abyss-section-fade-up 0.7s var(--abyss-ease) both 0.05s;
+}
+
+.verticalSection:nth-child(2) {
+    animation: abyss-section-fade-up 0.7s var(--abyss-ease) both 0.1s;
+}
+
+.verticalSection:nth-child(3) {
+    animation: abyss-section-fade-up 0.7s var(--abyss-ease) both 0.15s;
+}
+
+.verticalSection:nth-child(4) {
+    animation: abyss-section-fade-up 0.7s var(--abyss-ease) both 0.2s;
+}
+
+.verticalSection:nth-child(5) {
+    animation: abyss-section-fade-up 0.7s var(--abyss-ease) both 0.25s;
+}
+
+.verticalSection:nth-child(6) {
+    animation: abyss-section-fade-up 0.7s var(--abyss-ease) both 0.3s;
+}
+
+.verticalSection:nth-child(7) {
+    animation: abyss-section-fade-up 0.7s var(--abyss-ease) both 0.35s;
+}
+
+.verticalSection:nth-child(8) {
+    animation: abyss-section-fade-up 0.7s var(--abyss-ease) both 0.4s;
+}
+
+.verticalSection:nth-child(n+9) {
+    animation: abyss-section-fade-up 0.7s var(--abyss-ease) both 0.45s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* 16. ABYSS CLEAR GLASS — MOBILE ONLY
+   PC styling is defined separately below; TV stays on the original theme. */
+@media screen and (max-width: 1024px) {
+    .layout-mobile {
+        --abyss-glass-blur: 6px;
+        --abyss-backdrop-blur: 0px;
+        --abyss-mobile-glass: rgba(21, 26, 35, 0.91);
+        --abyss-mobile-panel: rgba(20, 25, 34, 0.92);
+        --abyss-mobile-line: rgba(224, 234, 255, 0.20);
+        --abyss-mobile-text: #f5f7fc;
+        --abyss-mobile-muted: #c6cedd;
+        --abyss-mobile-ease: cubic-bezier(.2, .75, .25, 1);
+    }
+
+    /* Never blur the artwork, scrolling rows, video controls or individual buttons. */
+    .layout-mobile .backdropImage,
+    .layout-mobile .hideMainDrawer .backdropImage {
+        -webkit-filter: none !important;
+        filter: none !important;
+    }
+    .layout-mobile .backgroundContainer.withBackdrop,
+    .layout-mobile .readOnlyContent .verticalSection,
+    .layout-mobile .videoOsdBottom,
+    .layout-mobile .videoOsdBottom .osdControls,
+    .layout-mobile .iconOsd,
+    .layout-mobile .btnPause,
+    .layout-mobile .upNextContainer,
+    .layout-mobile .headerButton,
+    .layout-mobile .pageTitle,
+    .layout-mobile .btnQuick,
+    .layout-mobile .alphaPicker-fixed-right .MuiPaper-root,
+    .layout-mobile.layout-mobile header.MuiAppBar-root .MuiStack-root:first-of-type,
+    .layout-mobile.layout-mobile header.MuiAppBar-root .MuiButtonBase-root.MuiIconButton-root,
+    .layout-mobile.layout-mobile header.MuiAppBar-root > .MuiToolbar-root:nth-of-type(2) .MuiButtonBase-root,
+    .layout-mobile.layout-mobile header.MuiAppBar-root .MuiChip-root,
+    .layout-mobile .cardOverlayButtonIcon,
+    .layout-mobile .itemProgressBar,
+    .layout-mobile .indicator,
+    .layout-mobile .paper-icon-button-light:hover,
+    .layout-mobile .emby-select-withcolor,
+    .layout-mobile #itemDetailPage .btnReplay,
+    .layout-mobile #itemDetailPage .btnPlayTrailer {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+    .layout-mobile.layout-mobile header.MuiAppBar-root:has(> .MuiToolbar-root + .MuiToolbar-root)::after {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+    .layout-mobile .backgroundContainer.withBackdrop {
+        background: linear-gradient(180deg, rgba(9, 12, 18, .52), #090c12 80%) !important;
+    }
+    .layout-mobile .readOnlyContent .verticalSection {
+        background-color: transparent !important;
+    }
+
+    /* One frosted layer per panel. The colors also work without blur support. */
+    .layout-mobile .mainDrawer,
+    .layout-mobile .MuiDrawer-paper,
+    .layout-mobile .MuiMenu-paper,
+    .layout-mobile .MuiDialog-paper,
+    .layout-mobile .dialog,
+    .layout-mobile .toast {
+        background-color: var(--abyss-mobile-panel) !important;
+        background-image: linear-gradient(145deg, rgba(180, 207, 255, .09), transparent 64%) !important;
+        color: var(--abyss-mobile-text) !important;
+        border-color: var(--abyss-mobile-line) !important;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, .27) !important;
+    }
+
+    .layout-mobile .emby-tabs-slider,
+    .layout-mobile .selectionCommandsPanel,
+    .layout-mobile .nowPlayingBar,
+    .layout-mobile .manualLoginForm,
+    .layout-mobile .videoOsdBottom .osdControls,
+    .layout-mobile .upNextContainer {
+        background-color: var(--abyss-mobile-glass) !important;
+        color: var(--abyss-mobile-text) !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        .layout-mobile .mainDrawer.drawer-open,
+        .layout-mobile .MuiDrawer-paper,
+        .layout-mobile .MuiMenu-paper,
+        .layout-mobile .MuiDialog-paper,
+        .layout-mobile .dialog {
+            -webkit-backdrop-filter: blur(6px) !important;
+            backdrop-filter: blur(6px) !important;
+        }
+        .layout-mobile .MuiDialog-paper .dialog,
+        .layout-mobile .dialog .MuiDialog-paper {
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+        }
+    }
+
+    /* More legible text and touch-friendly navigation without changing the grid. */
+    .layout-mobile .cardText,
+    .layout-mobile .listItemBodyText {
+        color: var(--abyss-mobile-text);
+        line-height: 1.38;
+    }
+    .layout-mobile .listItem .secondary,
+    .layout-mobile .listItem .secondaryText {
+        color: var(--abyss-mobile-muted);
+    }
+    .layout-mobile .sectionTitle {
+        letter-spacing: -.015em;
+    }
+    .layout-mobile .emby-tab-button,
+    .layout-mobile .navMenuOption,
+    .layout-mobile .actionSheetMenuItem {
+        min-block-size: 44px;
+    }
+    .layout-mobile .emby-tab-button-active {
+        background-color: rgba(213, 227, 255, .16) !important;
+        color: var(--abyss-mobile-text) !important;
+        border-radius: 999px;
+    }
+    .layout-mobile :is(.emby-tab-button, .button-flat, .navMenuOption, .cardScalable):focus-visible {
+        outline: 2px solid #c1d7ff;
+        outline-offset: 2px;
+    }
+    .layout-mobile .mainDrawer.drawer-open {
+        margin: 10px;
+    }
+    .layout-mobile.layout-mobile .MuiDrawer-paper {
+        inset-block: 10px;
+        inset-inline-start: 10px;
+        width: min(84vw, 320px);
+        min-width: 0;
+        padding-block: 12px;
+        border-radius: 20px !important;
+    }
+
+    /* Don't animate long lists or every child of a drawer on entry. */
+    .layout-mobile .settingsContainer .MuiStack-root .MuiStack-root,
+    .layout-mobile .verticalSection,
+    .layout-mobile .verticalSection:nth-child(n),
+    .layout-mobile .ratingbutton-withrating .material-icons.favorite {
+        animation: none !important;
+    }
+    .layout-mobile .MuiDrawer-root :not(.MuiDrawer-paper):not(.MuiBackdrop-root),
+    .layout-mobile .cardOverlayContainer,
+    .layout-mobile .cardOverlayButtonIcon,
+    .layout-mobile .cardOverlayButton,
+    .layout-mobile .listItem {
+        transition: none !important;
+    }
+    .layout-mobile.layout-mobile header.MuiAppBar-root .MuiStack-root:first-of-type,
+    .layout-mobile .emby-tab-button,
+    .layout-mobile .button-flat,
+    .layout-mobile .navMenuOption,
+    .layout-mobile .actionSheetMenuItem {
+        transition: background-color 140ms var(--abyss-mobile-ease),
+                    color 140ms var(--abyss-mobile-ease),
+                    opacity 140ms var(--abyss-mobile-ease) !important;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .layout-mobile #indexPage .verticalSection:first-child,
+        .layout-mobile .musicRecommendedPage .verticalSection:first-child {
+            animation: abyss-clear-mobile-enter 180ms var(--abyss-mobile-ease) both !important;
+        }
+        .layout-mobile .ratingbutton-withrating .material-icons.favorite {
+            animation: abyss-heart-pop 230ms var(--abyss-mobile-ease) !important;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .layout-mobile .mainDrawer,
+        .layout-mobile.layout-mobile header.MuiAppBar-root .MuiStack-root:first-of-type,
+        .layout-mobile .emby-tab-button,
+        .layout-mobile .button-flat,
+        .layout-mobile .navMenuOption,
+        .layout-mobile .actionSheetMenuItem {
+            transition: none !important;
+        }
+    }
+    @keyframes abyss-clear-mobile-enter {
+        from { opacity: 0.82; transform: translateY(4px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+}
+
+/* 17. ABYSS CLEAR GLASS — PC / WEB DESKTOP
+   TV keeps the original Abyss styles. Glass is limited to small UI surfaces. */
+.layout-desktop {
+    --abyss-glass-blur: 10px;
+    --abyss-backdrop-blur: 0px;
+    --abyss-pc-glass: rgba(17, 23, 34, .83);
+    --abyss-pc-solid: rgba(20, 26, 38, .96);
+    --abyss-pc-line: rgba(223, 235, 255, .18);
+    --abyss-pc-text: #f4f7ff;
+    --abyss-pc-accent: #bfd8ff;
+    --abyss-pc-ease: cubic-bezier(.2, .75, .25, 1);
+}
+
+/* Keep the movie backdrop and artwork sharp; dim with a static gradient instead. */
+.layout-desktop .backdropImage {
+    -webkit-filter: none !important;
+    filter: none !important;
+}
+.layout-desktop .backgroundContainer.withBackdrop {
+    background: linear-gradient(180deg, rgba(9, 12, 20, .53), rgba(9, 12, 20, .93) 70%, #090c14) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+/* No independent blur on buttons, badges, scrollable content, or playback UI. */
+.layout-desktop.layout-desktop header.MuiAppBar-root :is(.MuiButtonBase-root, .MuiChip-root),
+.layout-desktop.layout-desktop header.MuiAppBar-root .MuiButtonBase-root.MuiIconButton-root,
+.layout-desktop.layout-desktop header.MuiAppBar-root:has(> .MuiToolbar-root + .MuiToolbar-root)::after,
+.layout-desktop.layout-desktop header.MuiAppBar-root .MuiStack-root:first-of-type,
+.layout-desktop .alphaPicker-fixed-right .MuiPaper-root,
+.layout-desktop .headerButton,
+.layout-desktop .readOnlyContent .verticalSection,
+.layout-desktop .pageTitle,
+.layout-desktop .btnQuick,
+.layout-desktop .paper-icon-button-light:hover,
+.layout-desktop .cardOverlayButtonIcon,
+.layout-desktop .itemProgressBar,
+.layout-desktop .indicator,
+.layout-desktop .videoOsdBottom,
+.layout-desktop .videoOsdBottom .osdControls,
+.layout-desktop .skinHeader.osdHeader,
+.layout-desktop .iconOsd,
+.layout-desktop .playerStats-stats,
+.layout-desktop .upNextContainer,
+.layout-desktop .appfooter,
+.layout-desktop .emby-select-withcolor,
+.layout-desktop #itemDetailPage .btnReplay,
+.layout-desktop #itemDetailPage .btnPlayTrailer {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+.layout-desktop .readOnlyContent .verticalSection {
+    background-color: transparent !important;
+}
+
+/* Fallback glass: solid enough to read even when blur is unavailable. */
+.layout-desktop .mainDrawer,
+.layout-desktop .MuiDrawer-paper,
+.layout-desktop .MuiDialog-paper,
+.layout-desktop .MuiMenu-paper,
+.layout-desktop .dialog,
+.layout-desktop .toast {
+    background-color: var(--abyss-pc-solid) !important;
+    background-image: linear-gradient(140deg, rgba(167, 201, 255, .13), transparent 63%) !important;
+    border: 1px solid var(--abyss-pc-line) !important;
+    color: var(--abyss-pc-text);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .31) !important;
+}
+.layout-desktop .skinHeader-withBackground:not(.osdHeader),
+.layout-desktop .emby-tabs-slider,
+.layout-desktop .nowPlayingBar,
+.layout-desktop .selectionCommandsPanel {
+    background-color: var(--abyss-pc-solid) !important;
+    border-color: var(--abyss-pc-line);
+}
+.layout-desktop .videoOsdBottom .osdControls,
+.layout-desktop .upNextContainer {
+    background-color: var(--abyss-pc-solid) !important;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .layout-desktop .mainDrawer.drawer-open,
+    .layout-desktop .MuiDrawer-paper,
+    .layout-desktop .MuiMenu-paper,
+    .layout-desktop .MuiDialog-paper,
+    .layout-desktop .dialog,
+    .layout-desktop .skinHeader-withBackground:not(.osdHeader) {
+        background-color: var(--abyss-pc-glass) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+        backdrop-filter: blur(10px) !important;
+    }
+
+    /* Never stack two blur layers inside the same popup. */
+    .layout-desktop .MuiDialog-paper .dialog,
+    .layout-desktop .dialog .MuiDialog-paper {
+        background-color: transparent !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+    .layout-desktop .skinHeader-withBackground .emby-tabs-slider {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+}
+
+.layout-desktop .cardText,
+.layout-desktop .listItemBodyText {
+    color: var(--abyss-pc-text);
+    line-height: 1.4;
+}
+.layout-desktop .emby-tab-button-active,
+.layout-desktop .navMenuOption-selected {
+    background-color: rgba(173, 207, 255, .18) !important;
+    border-radius: 12px;
+    color: var(--abyss-pc-text) !important;
+}
+.layout-desktop :is(.emby-tab-button, .navMenuOption, .button-flat, .cardScalable):focus-visible {
+    outline: 2px solid var(--abyss-pc-accent);
+    outline-offset: 2px;
+}
+
+/* Animate only short interactions, not every row of a scrolling library. */
+.layout-desktop .settingsContainer .MuiStack-root .MuiStack-root,
+.layout-desktop .verticalSection:nth-child(n),
+.layout-desktop .ratingbutton-withrating .material-icons.favorite {
+    animation: none !important;
+}
+.layout-desktop .MuiDrawer-root :not(.MuiDrawer-paper):not(.MuiBackdrop-root),
+.layout-desktop .listItem,
+.layout-desktop .cardOverlayContainer,
+.layout-desktop .cardOverlayButton,
+.layout-desktop .cardScalable {
+    transition: none !important;
+}
+.layout-desktop.layout-desktop header.MuiAppBar-root .MuiStack-root:first-of-type,
+.layout-desktop .emby-tab-button,
+.layout-desktop .navMenuOption,
+.layout-desktop .button-flat,
+.layout-desktop .actionSheetMenuItem {
+    transition: background-color 150ms var(--abyss-pc-ease),
+                color 150ms var(--abyss-pc-ease),
+                opacity 150ms var(--abyss-pc-ease) !important;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .layout-desktop .itemsContainer > .card > .cardBox .cardScalable {
+        transition: transform 170ms var(--abyss-pc-ease) !important;
+    }
+    .layout-desktop .itemsContainer > .card:hover:not(:focus-within) > .cardBox .cardScalable {
+        transform: translateY(-2px);
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .layout-desktop #indexPage .verticalSection:first-child,
+    .layout-desktop .musicRecommendedPage .verticalSection:first-child {
+        animation: abyss-clear-pc-enter 220ms var(--abyss-pc-ease) both !important;
+    }
+    .layout-desktop .ratingbutton-withrating .material-icons.favorite {
+        animation: abyss-heart-pop 240ms var(--abyss-pc-ease) !important;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .layout-desktop .mainDrawer,
+    .layout-desktop.layout-desktop header.MuiAppBar-root .MuiStack-root:first-of-type,
+    .layout-desktop .emby-tab-button,
+    .layout-desktop .navMenuOption,
+    .layout-desktop .button-flat,
+    .layout-desktop .actionSheetMenuItem {
+        transition: none !important;
+    }
+}
+@keyframes abyss-clear-pc-enter {
+    from { opacity: .8; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 18. ABYSS PRISM — WALLPAPER + GLASS SIGN-IN
+   Static WebP images are bundled; no added JavaScript or external image requests.
+   This styles Jellyfin's real sign-in. It does not change authentication. */
+.layout-mobile {
+    --abyss-prism-wallpaper: var(--kn-v7-midnight);
+    --abyss-prism-wallpaper-position: center 61%;
+    --abyss-prism-signin-blur: 6px;
+}
+.layout-desktop {
+    --abyss-prism-wallpaper: var(--kn-v7-midnight);
+    --abyss-prism-wallpaper-position: center center;
+    --abyss-prism-signin-blur: 10px;
+}
+:is(.layout-mobile, .layout-desktop) {
+    --abyss-prism-ink: #f5f8ff;
+    --abyss-prism-secondary: #c4d0e7;
+    --abyss-prism-edge: rgba(217, 231, 255, .23);
+    --abyss-prism-focus: #a9d8ff;
+    --abyss-prism-ease: cubic-bezier(.2, .75, .25, 1);
+}
+
+:root { --kn-v7-midnight: url("data:image/webp;base64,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"); }
+
+.layout-desktop { --abyss-prism-wallpaper-position: center 54%; }
+.layout-mobile { --abyss-prism-wallpaper-position: 77% center; }
+
+/* Wallpaper on neutral pages only; preserve movie and show backdrops. */
+:is(.layout-mobile, .layout-desktop):not(.transparentDocument) .backgroundContainer:not(.withBackdrop, .backgroundContainer-transparent) {
+    background-color: #070d1c !important;
+    background-image: linear-gradient(180deg, rgba(5, 10, 21, .27), rgba(5, 10, 21, .50)),
+                      var(--abyss-prism-wallpaper) !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-position: var(--abyss-prism-wallpaper-position) !important;
+}
+:is(.layout-mobile, .layout-desktop) #loginPage {
+    color: var(--abyss-prism-ink);
+    background-color: #070d1c !important;
+    background-image: radial-gradient(ellipse at 50% 42%, rgba(6, 11, 22, .06), rgba(6, 11, 22, .35)),
+                      var(--abyss-prism-wallpaper) !important;
+    background-position: var(--abyss-prism-wallpaper-position) !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+}
+:is(.layout-mobile, .layout-desktop) #loginPage .padded-left.padded-right.padded-bottom-page {
+    margin-top: clamp(1rem, 9vh, 5rem);
+    padding-inline: clamp(1rem, 5vw, 2rem) !important;
+    padding-block-end: max(1.25rem, env(safe-area-inset-bottom)) !important;
+}
+:is(.layout-mobile, .layout-desktop) #loginPage h1 {
+    display: block;
+    text-align: center;
+    font-size: clamp(1.65rem, 4.6vw, 2.35rem);
+    line-height: 1.13;
+    letter-spacing: -.045em;
+    font-weight: 680;
+    color: var(--abyss-prism-ink);
+    margin: 0 auto .9rem;
+}
+:is(.layout-mobile, .layout-desktop) #loginPage :is(.readOnlyContent, form) {
+    width: 100%;
+    max-width: 26rem;
+    margin-inline: auto;
+    box-sizing: border-box;
+}
+
+/* One frosted surface with a solid fallback and native Jellyfin controls. */
+:is(.layout-mobile, .layout-desktop) #loginPage .manualLoginForm {
+    border-radius: clamp(1.25rem, 4vw, 1.8rem);
+    padding: clamp(1rem, 4.5vw, 2rem);
+    border: 1px solid var(--abyss-prism-edge) !important;
+    background-color: rgba(13, 21, 38, .96) !important;
+    background-image: linear-gradient(147deg, rgba(176, 205, 255, .14), transparent 64%);
+    box-shadow: 0 16px 42px rgba(0, 0, 0, .34), inset 0 1px rgba(255, 255, 255, .12);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :is(.layout-mobile, .layout-desktop) #loginPage .manualLoginForm {
+        background-color: rgba(13, 21, 38, .83) !important;
+        -webkit-backdrop-filter: blur(var(--abyss-prism-signin-blur)) !important;
+        backdrop-filter: blur(var(--abyss-prism-signin-blur)) !important;
+    }
+}
+:is(.layout-mobile, .layout-desktop) #loginPage :is(.inputLabel, .emby-checkbox-label, .fieldDescription) {
+    color: var(--abyss-prism-secondary) !important;
+}
+:is(.layout-mobile, .layout-desktop) #loginPage :is(.emby-input, input[type="text"], input[type="email"], input[type="password"]) {
+    box-sizing: border-box;
+    min-height: 46px;
+    border-radius: 12px !important;
+    border: 1px solid rgba(202, 221, 255, .26) !important;
+    background-color: rgba(4, 11, 25, .56) !important;
+    color: var(--abyss-prism-ink) !important;
+    font-size: 16px !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+:is(.layout-mobile, .layout-desktop) #loginPage :is(.emby-input, input[type="text"], input[type="email"], input[type="password"]):focus {
+    border-color: var(--abyss-prism-focus) !important;
+    box-shadow: 0 0 0 2px rgba(160, 210, 255, .26) !important;
+}
+:is(.layout-mobile, .layout-desktop) #loginPage :is(.button-submit, button[type="submit"], .btnForgotPassword, .btnQuickConnect):focus-visible {
+    outline: 2px solid var(--abyss-prism-focus);
+    outline-offset: 3px;
+}
+:is(.layout-mobile, .layout-desktop) #loginPage :is(.button-submit, button[type="submit"]) {
+    min-height: 46px;
+    border: 0 !important;
+    border-radius: 14px !important;
+    background: linear-gradient(120deg, #dbeaff, #9ac7ff) !important;
+    color: #0b1730 !important;
+    font-weight: 700;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+:is(.layout-mobile, .layout-desktop) #loginPage :is(.btnForgotPassword, .btnQuickConnect) {
+    min-block-size: 44px;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :is(.layout-mobile, .layout-desktop) #loginPage .manualLoginForm {
+        animation: abyss-prism-signin-in 200ms var(--abyss-prism-ease) both;
+    }
+    :is(.layout-mobile, .layout-desktop) #loginPage :is(.button-submit, button[type="submit"]) {
+        transition: transform 140ms var(--abyss-prism-ease), opacity 140ms var(--abyss-prism-ease) !important;
+    }
+    :is(.layout-mobile, .layout-desktop) #loginPage :is(.button-submit, button[type="submit"]):active:not(:disabled) {
+        transform: scale(.985);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(.layout-mobile, .layout-desktop) #loginPage :is(.manualLoginForm, .button-submit, button[type="submit"]) {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+@keyframes abyss-prism-signin-in {
+    from { opacity: .86; transform: translateY(5px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* KN add-ons: final overrides, no video OSD test rules */
+/* Faceted Prism logo | Web branding */
+:root {
+  --kn-prism-logo: url("data:image/png;base64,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");
+}
+
+/* Faceted Prism mark in the classic PC/mobile header */
+:is(.layout-mobile, .layout-desktop) .pageTitle.pageTitleWithLogo {
+  display: block !important;
+  background: var(--kn-prism-logo) center / contain no-repeat !important;
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+}
+
+/* Sign-in, modern web header, drawer and logo screensaver */
+img.imgLogoIcon,
+.adminDrawerLogo img,
+.navDrawerLogo img,
+img.logoScreenSaverImage,
+img[src*="icon-transparent"],
+img[src*="banner-light"],
+img[src*="banner-dark"] {
+  content: var(--kn-prism-logo) !important;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  filter: none !important;
+}
+.MuiAppBar-root img[src*="icon-transparent"],
+.MuiListItemIcon-root > img[src*="icon-transparent"],
+.adminDrawerLogo img,
+.navDrawerLogo img {
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+/* Clean typography on PC and phone. Leaves icon fonts alone. */
+:is(.layout-desktop, .layout-mobile) {
+  --kn-text-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:is(.layout-desktop, .layout-mobile)
+:is(.sectionTitle, .itemName, .cardText, .overview, .inputLabel, .fieldDescription) {
+  font-family: var(--kn-text-font);
+}
+
+:is(.layout-desktop, .layout-mobile) :is(.sectionTitle, .itemName) {
+  color: #f4f6fb;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-shadow: 0 2px 10px rgb(0 0 0 / 45%);
+}
+
+:is(.layout-desktop, .layout-mobile) .cardText {
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+:is(.layout-desktop, .layout-mobile) :is(.overview, .fieldDescription) {
+  line-height: 1.55;
+}
+
+.layout-mobile .sectionTitle {
+  font-size: clamp(1.15rem, 4.5vw, 1.45rem);
+}
+
+/* Light glass for the working Music mini-player */
+html body .appfooter:has(.nowPlayingBar) {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+html body .appfooter .nowPlayingBar.nowPlayingBar {
+  background: rgb(255 255 255 / 5%) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+/* Expose the existing functional Stop control on mobile */
+.layout-mobile .nowPlayingBar .nowPlayingBarCenter {
+  display: flex !important;
+  position: static !important;
+  flex: 0 0 auto !important;
+}
+.layout-mobile .nowPlayingBar .nowPlayingBarCenter > :not(.stopButton) {
+  display: none !important;
+}
+.layout-mobile .nowPlayingBar .nowPlayingBarCenter > .stopButton {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Dark Play pill keeps the red triangle distinct */
+:is(.layout-mobile, .layout-desktop) #itemDetailPage .btnPlay {
+  background: #252128 !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+}
+:is(.layout-mobile, .layout-desktop) #itemDetailPage .btnUserRating {
+  background: rgb(255 255 255 / 10%);
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 999px;
+}
+:is(.layout-mobile, .layout-desktop) #itemDetailPage .btnUserRating.ratingbutton-withrating {
+  color: #ff7693;
+}
+
+
+/* Prism v3: white Play glyphs only. Pause, next and stop keep their colors. */
+:root { --kn-play-color: #fff; }
+:is(.layout-mobile, .layout-desktop)
+:is(.material-icons.play_arrow, .material-icons.play_circle, .material-icons.play_circle_filled,
+    .material-icons.play_circle_outline, .material-icons-round.play_arrow,
+    .material-symbols-rounded.play_arrow, .material-symbols-outlined.play_arrow,
+    svg[data-testid="PlayArrowIcon"], svg[data-testid="PlayArrowRoundedIcon"],
+    svg[data-testid="PlayArrowOutlinedIcon"], svg[data-testid="PlayCircleIcon"],
+    svg[data-testid="PlayCircleFilledIcon"], svg[data-testid="PlayCircleOutlineIcon"],
+    svg[data-testid="PlayCircleOutlineRoundedIcon"]) {
+  color: var(--kn-play-color) !important;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 50%));
+}
+
+/* Mobile floating glass navigation; keep desktop untouched */
+@media (max-width: 700px) and (pointer: coarse) {
+  html body.libraryDocument :is(.mainDrawer, .MuiDrawer-root .MuiDrawer-paper),
+  html.layout-mobile body :is(.mainDrawer, .MuiDrawer-root .MuiDrawer-paper) {
+    box-sizing: border-box;
+    top: calc(env(safe-area-inset-top, 0px) + 3.5rem) !important;
+    bottom: auto !important;
+    inset-inline-start: 8px !important;
+    width: min(78vw, 290px) !important;
+    max-width: min(78vw, 290px) !important;
+    min-width: 0 !important;
+    height: min(58vh, 430px) !important;
+    height: min(58dvh, 430px) !important;
+    max-height: min(58dvh, 430px) !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    border-radius: 18px !important;
+    border: 1px solid rgb(255 255 255 / 15%) !important;
+    background: rgb(17 21 31 / 76%) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    backdrop-filter: blur(8px) !important;
+  }
+}
+
+/* Brief UI motion only; reduced-motion users keep the original behavior. */
+@keyframes kn-prism-menu-in {
+  from { opacity: .6; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (max-width: 700px) and (pointer: coarse) {
+    html body.libraryDocument .mainDrawer.drawer-open,
+    html body.libraryDocument .MuiDrawer-root .MuiDrawer-paper,
+    html.layout-mobile body .mainDrawer.drawer-open,
+    html.layout-mobile body .MuiDrawer-root .MuiDrawer-paper {
+      animation: kn-prism-menu-in 150ms ease-out both !important;
+    }
+  }
+
+  :is(.layout-mobile, .layout-desktop)
+  :is(#itemDetailPage .btnPlay, .nowPlayingBar .mediaButton,
+      .homeSectionsContainer .cardOverlayFab-primary, #slides-container .play-button) {
+    transition: scale 120ms ease-out !important;
+  }
+  :is(.layout-mobile, .layout-desktop)
+  :is(#itemDetailPage .btnPlay, .nowPlayingBar .mediaButton,
+      .homeSectionsContainer .cardOverlayFab-primary, #slides-container .play-button):active {
+    scale: .96;
+  }
+}
+
+/* KN Prism V5: mobile polish. Desktop, TV and video OSD keep V4. */
+@media screen and (max-width: 1024px) {
+  .layout-mobile {
+    --kn-mobile-edged: rgba(235, 243, 255, .17);
+    --kn-mobile-glass: rgba(19, 25, 37, .9);
+    --kn-mobile-frost: rgba(19, 25, 37, .76);
+    --kn-mobile-fg: #f5f7fc;
+  }
+
+  /* Starter glass color stays legible even with blur unsupported. */
+  .layout-mobile .mainDrawer.mainDrawer,
+  html.layout-mobile body .appfooter .nowPlayingBar.nowPlayingBar {
+    color: var(--kn-mobile-fg);
+    background: var(--kn-mobile-glass) !important;
+    border: 1px solid var(--kn-mobile-edged);
+  }
+
+  @supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+    .layout-mobile .mainDrawer.mainDrawer,
+    html.layout-mobile body .appfooter .nowPlayingBar.nowPlayingBar {
+      background: var(--kn-mobile-frost) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+      backdrop-filter: blur(8px) !important;
+    }
+  }
+
+  .layout-mobile .mainDrawer .navMenuOption {
+    min-height: 44px;
+    box-sizing: border-box;
+    border-radius: 10px;
+  }
+
+  .layout-mobile .mainDrawer .navMenuOption-selected {
+    background-color: rgba(216, 231, 255, .13) !important;
+  }
+
+  .layout-mobile .homeSectionsContainer .sectionTitle {
+    letter-spacing: -.02em;
+    line-height: 1.25;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html.layout-mobile body .mainDrawer.drawer-open {
+      animation: kn-prism-v5-drawer-in 160ms cubic-bezier(.2, .7, .3, 1) !important;
+    }
+
+    .layout-mobile .mainDrawer :is(.navMenuOption, .navMenuOptionIcon),
+    .layout-mobile .appfooter .nowPlayingBar :is(.paper-icon-button-light, .mediaButton),
+    .layout-mobile .homeSectionsContainer .cardOverlayFab-primary {
+      transition: scale 130ms cubic-bezier(.2, .7, .3, 1), opacity 130ms ease-out;
+    }
+
+    .layout-mobile .mainDrawer .navMenuOption:active,
+    .layout-mobile .appfooter .nowPlayingBar :is(.paper-icon-button-light, .mediaButton):active,
+    .layout-mobile .homeSectionsContainer .cardOverlayFab-primary:active {
+      scale: .96;
+      opacity: .8;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .layout-mobile .mainDrawer.mainDrawer,
+    .layout-mobile .mainDrawer .navMenuOption,
+    .layout-mobile .appfooter .nowPlayingBar :is(.paper-icon-button-light, .mediaButton),
+    .layout-mobile .homeSectionsContainer .cardOverlayFab-primary {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@keyframes kn-prism-v5-drawer-in {
+  from { opacity: .68; translate: 0 -4px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+
+/* KN Prism V6: actual brand artwork, native backdrops, and mobile Play. */
+:is(.layout-mobile, .layout-desktop) .pageTitle.pageTitleWithLogo {
+  border-radius: .5rem;
+  padding: 0 !important;
+}
+
+/* Only pictures already loaded by Jellyfin/Media Bar are targeted.
+   Do not set a wallpaper or filter on the video playback document. */
+:is(.layout-desktop, .layout-mobile):not(.transparentDocument)
+.backdropContainer .backdropImage {
+  -webkit-filter: brightness(.69) saturate(1.05) !important;
+  filter: brightness(.69) saturate(1.05) !important;
+  background-repeat: no-repeat !important;
+}
+.layout-desktop:not(.transparentDocument) .backdropContainer .backdropImage {
+  background-size: cover !important;
+  background-position: center 38% !important;
+}
+:is(.layout-desktop, .layout-mobile):not(.transparentDocument):has(.backdropContainer :is(.displayingBackdropImage, .slideshow-page-backdrop))
+.backgroundContainer.withBackdrop {
+  background: linear-gradient(180deg, rgba(9, 12, 18, .20), rgba(9, 12, 18, .58) 80%) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* The same working, real Media Bar Play button; no fake CSS control.
+   Artwork, dots and the Media Bar's settings are not removed. */
+@media screen and (max-width: 1024px) {
+  .layout-mobile #slides-container .slide :is(
+    .logo-container, .featured-content, .plot-container, .info-container, .genre
+  ),
+  .layout-mobile #slides-container .slide .button-container > :not(.play-button) {
+    display: none !important;
+  }
+
+  .layout-mobile #slides-container .slide
+  :is(div, section, article):has(.logo-container):has(.button-container):not(:has(.backdrop-container, .backdrop, video)) {
+    display: contents !important;
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    pointer-events: none;
+  }
+
+  .layout-mobile #slides-container .slide .button-container {
+    display: flex !important;
+    position: absolute !important;
+    top: min(53vh, 73%) !important;
+    bottom: auto !important;
+    left: 16px !important;
+    right: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    z-index: 7;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    gap: 0 !important;
+    pointer-events: auto;
+  }
+
+  .layout-mobile body:is(.media-bar-mobile-16-9, .media-bar-mobile-4-3)
+  #slides-container .slide .button-container {
+    top: auto !important;
+    bottom: 15% !important;
+  }
+
+  .layout-mobile #slides-container .slide .button-container > .play-button {
+    box-sizing: border-box;
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: .35rem !important;
+    position: relative;
+    width: max-content !important;
+    max-width: none !important;
+    min-width: 72px !important;
+    height: 44px !important;
+    padding: 0 11px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    color: #fff !important;
+    font-size: .81rem !important;
+    line-height: 1 !important;
+    isolation: isolate;
+    white-space: nowrap !important;
+  }
+
+  /* The visible pill stays small, while its touch target is 44px high. */
+  .layout-mobile #slides-container .slide .button-container > .play-button::after {
+    content: '';
+    position: absolute;
+    inset: 5px 0;
+    z-index: -1;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: inherit;
+    background: rgba(13, 17, 27, .78);
+    pointer-events: none;
+  }
+
+  .layout-mobile #slides-container .slide .button-container > .play-button::before {
+    flex: 0 0 14px !important;
+    width: 14px !important;
+    height: 14px !important;
+    margin: 0 !important;
+    background-color: currentColor !important;
+    content: '' !important;
+    clip-path: polygon(23% 8%, 89% 50%, 23% 92%);
+  }
+
+  .layout-mobile #slides-container img.backdrop {
+    object-position: center 30% !important;
+  }
+}
+
+/* Prism V7: full Home artwork and Midnight City fallback.
+   Never target either the media player or the Media Bar's own hyphenated
+   .backdrop-container, which owns the top banner. */
+:is(.layout-desktop, .layout-mobile):not(.transparentDocument)
+.backdropContainer:has(.slideshow-page-backdrop) {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  pointer-events: none;
+}
+:is(.layout-desktop, .layout-mobile):not(.transparentDocument)
+.backdropContainer .slideshow-page-backdrop {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  -webkit-filter: brightness(.88) saturate(1.03) !important;
+  filter: brightness(.88) saturate(1.03) !important;
+}
+.layout-desktop:not(.transparentDocument)
+.backdropContainer .slideshow-page-backdrop {
+  background-position: center 38% !important;
+}
+.layout-mobile:not(.transparentDocument)
+.backdropContainer .backdropImage {
+  background-size: cover !important;
+  background-position: center top !important;
+}
+.layout-mobile:not(.transparentDocument)
+.backdropContainer .slideshow-page-backdrop {
+  background-position: 65% center !important;
+}
+:is(.layout-desktop, .layout-mobile):not(.transparentDocument):has(.backdropContainer .slideshow-page-backdrop)
+.backgroundContainer.withBackdrop:not(.backgroundContainer-transparent) {
+  background: linear-gradient(180deg, rgba(9,12,18,.12), rgba(9,12,18,.34)) !important;
+  opacity: 1 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+:is(.layout-desktop, .layout-mobile):not(.transparentDocument):has(.backdropContainer .slideshow-page-backdrop)
+.homeSectionsContainer {
+  background-color: transparent !important;
+}
+
+/* Prism V8: logo-only sign-in brand. Do not restyle form labels or page titles. */
+:is(.layout-desktop, .layout-mobile):not(.transparentDocument)
+:where(.skinHeader:not(.osdHeader)) .pageTitle.pageTitleWithLogo {
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+:is(.layout-desktop, .layout-mobile):has(#loginPage:not(.hide, [hidden], [aria-hidden="true"]))
+.skinHeader:not(.osdHeader) .pageTitle.pageTitleWithLogo {
+  width: 2.75rem !important;
+  height: 2.75rem !important;
+  font-size: 0 !important;
+  color: transparent !important;
+  text-shadow: none !important;
+}
+:is(.layout-desktop, .layout-mobile):has(#loginPage:not(.hide, [hidden], [aria-hidden="true"])) .skinHeader:not(.osdHeader) .pageTitle.pageTitleWithLogo::before,
+:is(.layout-desktop, .layout-mobile):has(#loginPage:not(.hide, [hidden], [aria-hidden="true"])) .skinHeader:not(.osdHeader) .pageTitle.pageTitleWithLogo::after {
+  content: none !important;
+}
+
+/* Modern header: narrow to a wrapper that actually contains a Jellyfin brand asset.
+   Leave all other toolbar labels and links, and the login form, untouched. */
+:is(.layout-desktop, .layout-mobile):has(#loginPage:not(.hide, [hidden], [aria-hidden="true"]))
+header.MuiAppBar-root :is(a, .MuiStack-root, .MuiBox-root):has(> :is(img.imgLogoIcon, img[src*="icon-transparent"], img[src*="banner-light"], img[src*="banner-dark"])) {
+  font-size: 0 !important;
+  gap: 0 !important;
+  background-color: transparent !important;
+}
+:is(.layout-desktop, .layout-mobile):has(#loginPage:not(.hide, [hidden], [aria-hidden="true"]))
+header.MuiAppBar-root :is(a, .MuiStack-root, .MuiBox-root):has(> :is(img.imgLogoIcon, img[src*="icon-transparent"], img[src*="banner-light"], img[src*="banner-dark"])) > :is(.MuiTypography-root, .appName, .brandName, .serverName) {
+  display: none !important;
+}
+:is(.layout-desktop, .layout-mobile) #loginPage :is(.manualLoginForm, .visualLoginForm) {
+  max-width: min(26rem, 100%);
+  box-sizing: border-box;
+}
+:is(.layout-desktop, .layout-mobile) #loginPage :is(input, button, a):focus-visible {
+  outline: 2px solid #b3d7ff;
+  outline-offset: 3px;
+}
+
+/* Prism V9: single continuous login wallpaper and a light video controls panel.
+   These are visual changes only; authentication and media controls stay native. */
+:is(.layout-desktop, .layout-mobile):not(.transparentDocument):has(#loginPage:not(.hide, [hidden], [aria-hidden="true"]))
+.backgroundContainer:not(.backgroundContainer-transparent) {
+  background: linear-gradient(180deg, rgba(6, 10, 22, .12), rgba(6, 10, 22, .34)),
+              var(--kn-v7-midnight) center / cover no-repeat !important;
+  opacity: 1 !important;
+}
+:is(.layout-desktop, .layout-mobile):not(.transparentDocument):has(#loginPage:not(.hide, [hidden], [aria-hidden="true"]))
+:is(#loginPage, .skinHeader:not(.osdHeader), header.MuiAppBar-root:not(.videoOsd-appBar)) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+:is(.layout-desktop, .layout-mobile):not(.transparentDocument):has(#loginPage:not(.hide, [hidden], [aria-hidden="true"]))
+.skinHeader:not(.osdHeader)::before,
+:is(.layout-desktop, .layout-mobile):not(.transparentDocument):has(#loginPage:not(.hide, [hidden], [aria-hidden="true"]))
+.skinHeader:not(.osdHeader)::after {
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.layout-mobile:not(.transparentDocument):has(#loginPage:not(.hide, [hidden], [aria-hidden="true"]))
+.backgroundContainer:not(.backgroundContainer-transparent) {
+  background-position: 74% center !important;
+}
+
+/* Gmail addresses work only when that address is the Jellyfin username.
+   Keep the form visibly Jellyfin: do not imply the Google password is used. */
+:is(.layout-desktop, .layout-mobile) #loginPage .manualLoginForm
+label.inputLabel[for="txtManualName"] {
+  font-size: 0 !important;
+}
+:is(.layout-desktop, .layout-mobile) #loginPage .manualLoginForm
+label.inputLabel[for="txtManualName"]::after {
+  content: "Gmail";
+  font-size: .85rem;
+}
+
+/* Native video overlay: blur only the compact controls, not the movie. */
+.layout-desktop #videoOsdPage
+.videoOsdBottom.videoOsdBottom-maincontrols {
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.layout-desktop #videoOsdPage
+.videoOsdBottom.videoOsdBottom-maincontrols > .osdControls {
+  box-sizing: border-box;
+  border-radius: clamp(14px, 2vw, 20px);
+  background: rgba(14, 18, 28, .56) !important;
+  border: 1px solid rgba(239, 245, 255, .21);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .24);
+  color: #f7f8fc !important;
+  padding: clamp(8px, 1.2vw, 14px) !important;
+}
+@supports ((backdrop-filter: blur(6px)) or (-webkit-backdrop-filter: blur(6px))) {
+  .layout-desktop #videoOsdPage
+  .videoOsdBottom.videoOsdBottom-maincontrols > .osdControls {
+    background: rgba(14, 18, 28, .33) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+    backdrop-filter: blur(6px) !important;
+  }
+}
+.layout-desktop #videoOsdPage .osdControls
+:is(.btnPause, .btnRewind, .btnFastForward, .btnPreviousTrack, .btnNextTrack, .btnPreviousChapter, .btnNextChapter) {
+  border-radius: 999px !important;
+  background-color: rgba(245, 249, 255, .1) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.layout-desktop #videoOsdPage .osdControls .btnPause {
+  background-color: rgba(245, 249, 255, .21) !important;
+}
+.layout-desktop #videoOsdPage .osdControls button:focus-visible {
+  outline: 2px solid #b3d7ff;
+  outline-offset: 2px;
+}
+
+/* Prism V10: confirmed on the user's sign-in screen.
+   Remove the clickable Home/K bar only while Please sign in is visible. */
+html:is(.layout-desktop, .layout-mobile):has(#loginPage:not(.hide, [hidden], [aria-hidden="true"]))
+:is(.skinHeader:not(.osdHeader), header.MuiAppBar-root:not(.videoOsd-appBar)) {
+  display: none !important;
+}
+
+/* A compact, frosted phone navigation drawer. Desktop and TV stay on V9. */
+@media screen and (max-width: 760px) {
+  html.layout-mobile body :is(.mainDrawer, .MuiDrawer-root .MuiDrawer-paper) {
+    box-sizing: border-box;
+    top: calc(env(safe-area-inset-top, 0px) + 3.35rem) !important;
+    bottom: auto !important;
+    inset-inline-start: max(8px, env(safe-area-inset-left)) !important;
+    width: min(55vw, 205px) !important;
+    max-width: min(55vw, 205px) !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: min(48vh, 340px) !important;
+    max-height: min(48dvh, 340px) !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 5px !important;
+    border-radius: 17px !important;
+    border: 1px solid rgba(235, 246, 255, .25) !important;
+    background: rgba(12, 17, 26, .80) !important;
+    color: #f5f8fc !important;
+    box-shadow: 0 10px 25px rgba(7, 11, 19, .26) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+  }
+  @supports ((backdrop-filter: blur(7px)) or (-webkit-backdrop-filter: blur(7px))) {
+    html.layout-mobile body :is(.mainDrawer, .MuiDrawer-root .MuiDrawer-paper) {
+      background: linear-gradient(140deg, rgba(29, 39, 55, .47), rgba(10, 15, 25, .50)) !important;
+      -webkit-backdrop-filter: blur(7px) saturate(112%) !important;
+      backdrop-filter: blur(7px) saturate(112%) !important;
+    }
+  }
+  html.layout-mobile body .MuiDrawer-root:has(> .MuiDrawer-paper .MuiListItemButton-root) > .MuiBackdrop-root {
+    background-color: rgba(0, 0, 0, .17) !important;
+  }
+  html.layout-mobile body .mainDrawer .mainDrawer-scrollContainer {
+    min-height: 0;
+    max-height: min(45vh, 326px);
+    max-height: min(45dvh, 326px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 !important;
+  }
+  html.layout-mobile body :is(.mainDrawer, .MuiDrawer-root .MuiDrawer-paper)
+  :is(.navMenuOption, .MuiListItemButton-root) {
+    min-height: 44px;
+    min-width: 0;
+    padding: 4px 7px !important;
+    margin: 0 0 2px !important;
+    border-radius: 10px !important;
+    font-size: .88rem;
+    color: #f5f8fc !important;
+  }
+  html.layout-mobile body .MuiDrawer-root .MuiDrawer-paper
+  :is(.MuiListItemIcon-root, .MuiListItemAvatar-root, .MuiAvatar-root) {
+    box-sizing: border-box;
+    width: 26px !important;
+    min-width: 26px !important;
+    height: 26px !important;
+    min-height: 0 !important;
+    margin-inline-end: 7px !important;
+    padding: 4px !important;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .10) !important;
+    color: #eef4ff !important;
+  }
+  html.layout-mobile body .MuiDrawer-root .MuiDrawer-paper .MuiSvgIcon-root {
+    width: 18px !important;
+    height: 18px !important;
+    color: #eef4ff !important;
+  }
+  html.layout-mobile body .MuiDrawer-root .MuiDrawer-paper
+  .MuiListItemIcon-root img[src*="icon-transparent"] {
+    width: 19px !important;
+    height: 19px !important;
+    margin: 0 !important;
+    filter: none !important;
+  }
+  html.layout-mobile body .MuiDrawer-root .MuiDrawer-paper .MuiListItemText-root {
+    margin: 0 !important;
+    min-width: 0;
+  }
+  html.layout-mobile body .MuiDrawer-root .MuiDrawer-paper
+  .MuiListItemText-root .MuiTypography-root {
+    color: #f5f8fc !important;
+    font-size: .875rem !important;
+    line-height: 1.18;
+  }
+  html.layout-mobile body .MuiDrawer-root .MuiDrawer-paper
+  .MuiListItemText-root .MuiListItemText-secondary {
+    color: #c6d2e2 !important;
+    font-size: .7rem !important;
+  }
+  html.layout-mobile body :is(.mainDrawer, .MuiDrawer-root .MuiDrawer-paper)
+  :is(.navMenuOption-selected, .MuiListItemButton-root.Mui-selected,
+      .MuiListItemButton-root:hover) {
+    background: rgba(206, 225, 255, .20) !important;
+    color: #fff !important;
+  }
+  html.layout-mobile body .MuiDrawer-root .MuiDrawer-paper
+  :is(.MuiList-root, .MuiListSubheader-root) {
+    background: transparent !important;
+    margin: 0 !important;
+    padding-block: 2px !important;
+  }
+  html.layout-mobile body .MuiDrawer-root .MuiDrawer-paper .MuiListSubheader-root {
+    position: static !important;
+    padding-inline: 7px !important;
+    min-height: 0;
+    line-height: 1.35 !important;
+    font-size: .75rem !important;
+    color: #d8e3f3 !important;
+    opacity: .82;
+  }
+}
+
+/* Prism V11: protect mobile video, polish only the Music mini-player. */
+html.layout-mobile.transparentDocument
+:is(.backgroundContainer, .backdropContainer) {
+  background: transparent !important;
+  background-image: none !important;
+}
+html.layout-mobile.transparentDocument
+.backdropContainer .backdropImage {
+  visibility: hidden !important;
+}
+
+/* Keep mobile Web OSD interactions and visibility native.
+   No wallpaper, frosted panel, or pointer overlay is applied to the video. */
+html.layout-mobile #videoOsdPage .videoOsdBottom.videoOsdBottom-maincontrols {
+  background: linear-gradient(0deg, rgba(0, 0, 0, .48), transparent) !important;
+  margin: 0 !important;
+  padding: 0 0 max(.85rem, env(safe-area-inset-bottom)) !important;
+  border-radius: 0 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html.layout-mobile #videoOsdPage .videoOsdBottom.videoOsdBottom-maincontrols > .osdControls {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: .2rem max(.8rem, env(safe-area-inset-right)) .2rem max(.8rem, env(safe-area-inset-left)) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Media mini-player is the only frosted playback panel on phones. */
+html.layout-mobile body .appfooter:has(.nowPlayingBar:not(.hide, [hidden])) {
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html.layout-mobile body .appfooter .nowPlayingBar.nowPlayingBar {
+  box-sizing: border-box;
+  color: #fbfcff !important;
+  background: linear-gradient(135deg, rgba(41, 53, 72, .73), rgba(17, 24, 39, .72)) !important;
+  border: 1px solid rgba(231, 241, 255, .27) !important;
+  border-radius: 17px !important;
+  box-shadow: 0 5px 20px rgba(3, 8, 17, .22) !important;
+}
+@supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+  html.layout-mobile body .appfooter .nowPlayingBar.nowPlayingBar {
+    background: linear-gradient(135deg, rgba(57, 74, 100, .30), rgba(25, 35, 54, .43)) !important;
+    -webkit-backdrop-filter: blur(8px) saturate(118%) !important;
+    backdrop-filter: blur(8px) saturate(118%) !important;
+  }
+}
+html.layout-mobile body .appfooter .nowPlayingBar
+:is(.nowPlayingBarTop, .nowPlayingBarPositionContainer, .nowPlayingBarInfoContainer) {
+  background: transparent !important;
+}
+html.layout-mobile body .appfooter .nowPlayingBar
+:is(.mediaButton, .paper-icon-button-light):focus-visible {
+  outline: 2px solid #b3d7ff;
+  outline-offset: 2px;
+}
+
+/* V11 mobile revision: clear Music glass and native movie control hit areas. */
+html.layout-mobile body .appfooter:has(.nowPlayingBar) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html.layout-mobile body .appfooter .nowPlayingBar.nowPlayingBar {
+  background: rgba(23, 32, 49, .70) !important;
+  border: 1px solid rgba(230, 245, 255, .32) !important;
+  box-shadow: 0 4px 17px rgba(8, 12, 22, .16) !important;
+  color: #fff !important;
+}
+@supports ((backdrop-filter: blur(7px)) or (-webkit-backdrop-filter: blur(7px))) {
+  html.layout-mobile body .appfooter .nowPlayingBar.nowPlayingBar {
+    background: linear-gradient(140deg, rgba(168, 209, 247, .12), rgba(19, 28, 46, .30)) !important;
+    -webkit-backdrop-filter: blur(7px) saturate(117%) !important;
+    backdrop-filter: blur(7px) saturate(117%) !important;
+  }
+}
+html.layout-mobile body .appfooter .nowPlayingBar
+:is(.nowPlayingBarTop, .nowPlayingBarPositionContainer, .nowPlayingBarInfoContainer, .nowPlayingBarCenter, .nowPlayingBarRight) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html.layout-mobile body .appfooter .nowPlayingBar
+:is(.nowPlayingBarInfoContainer, .mediaButton, .paper-icon-button-light) {
+  color: #fff !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .72);
+}
+
+/* Explicitly keep the real movie Play/Pause button tappable only when shown.
+   Do not force-enable a disabled button or change the playback state. */
+html.layout-mobile #videoOsdPage .videoOsdBottom-maincontrols:not(.videoOsdBottom-hidden, .hide, [hidden])
+> .osdControls {
+  pointer-events: auto !important;
+}
+html.layout-mobile #videoOsdPage .videoOsdBottom-maincontrols:not(.videoOsdBottom-hidden, .hide, [hidden])
+> .osdControls .btnPause:not(:disabled, [aria-disabled="true"]) {
+  pointer-events: auto !important;
+  touch-action: manipulation;
+}
+html.layout-mobile #videoOsdPage
+.videoOsdBottom-maincontrols:is(.videoOsdBottom-hidden, .hide, [hidden])
+> .osdControls {
+  pointer-events: none !important;
+}
+
+/* XeroX V16: only the mobile Web Music mini-player. */
+html.layout-mobile body .appfooter:has(.nowPlayingBar) {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html.layout-mobile body .appfooter .nowPlayingBar.nowPlayingBar {
+  color: #fff !important;
+  background: transparent !important;
+  border: 1px solid rgba(226, 241, 255, .30) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+@supports ((backdrop-filter: blur(3px)) or (-webkit-backdrop-filter: blur(3px))) {
+  html.layout-mobile body .appfooter .nowPlayingBar.nowPlayingBar {
+    background: transparent !important;
+    -webkit-backdrop-filter: blur(3px) !important;
+    backdrop-filter: blur(3px) !important;
+  }
+}
+html.layout-mobile body .appfooter .nowPlayingBar
+:is(.nowPlayingBarTop, .nowPlayingBarPositionContainer, .nowPlayingBarInfoContainer, .nowPlayingBarCenter, .nowPlayingBarRight) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html.layout-mobile body .appfooter .nowPlayingBar
+:is(.nowPlayingBarInfoContainer, .mediaButton, .paper-icon-button-light) {
+  color: #fff !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .78);
+}
